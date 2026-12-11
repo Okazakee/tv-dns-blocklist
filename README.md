@@ -214,6 +214,16 @@ higher-tradeoff entries live in the strict tier (opt-in) instead of in your TV.
 
 ## Verification
 
+**2026-12-11 — maintenance + research pass** (v2026.12.11): Fire TV ACR ingest
+`gateway-ink.amazon.com` (Northeastern 2026 study), LG Ads measurement tenant
+`lgads.adsmeasurement.com` and LG Channels Xumo beacon added to the default
+tier; VIDAA journal rows (`ter-/exc-/policy-jrnl-*`) generalised to a
+region-agnostic regex; fixed a typo row that blocked `admeasurement.com`
+instead of the `adsmeasurement.com` tenant platform. All new hosts
+resolution-checked against the unfiltered resolver; `tools/validate.py`
+clean — default **221 blocks + 8 regex + 135 exceptions (364 rules)**, strict
+**337 blocks + 8 regex + 135 exceptions (480 rules)**.
+
 **2026-11-01 — maintenance** (v2026.11.01): 7 default rows added for Samsung
 Device Insight ingestion and the Xumo FAST beacon family (Samsung / Vizio /
 Philips / Panasonic / Android TV), plus 7 higher-tradeoff rows (Xiaomi

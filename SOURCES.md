@@ -14,7 +14,12 @@ per-domain evidence (which source named which host) lives in the comments of
   gist “Pi-hole Blocklist for Smart TVs” —
   <https://gist.github.com/hkamran80/779019103fcd306979411d44c8d38459>
 - HaGeZi — DNS blocklists (`native.samsung`, `native.xiaomi`, `native.amazon`,
-  pro, TIF) — <https://github.com/hagezi/dns-blocklists>
+  `native.roku`, `native.lgwebos`, pro, TIF) —
+  <https://github.com/hagezi/dns-blocklists>
+- furkan-bayrak — LG TV Blocklist (SAFE/STRICT tiers, evidence-annotated) —
+  <https://github.com/furkan-bayrak/lg-tv-blocklist>
+- Northeastern University — "Watching the Watchers" ACR blocklist —
+  <https://github.com/IlgarNEU/Watching-the-Watchers>
 - 1Hosts Pro — <https://github.com/badmojr/1Hosts>
 - The Block List Project — `smart-tv.txt` —
   <https://blocklistproject.github.io/Lists/smart-tv.txt>

@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole blocklist (default tier) — GENERATED FILE
-# Version: 2026.11.01
+# Version: 2026.12.11
 # Source: blocklist.txt
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
@@ -47,6 +47,14 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||smartclip.net^
 ||smartclip.com^
 ||yumenetworks.com^
+# LG Ads tenant on the shared adsmeasurement.com platform (samsungads./vizio./
+# roku. tenants are blocked in their own sections; lgads.tv itself is NOT
+# blocked — corporate site, not observed on EU sets)
+||lgads.adsmeasurement.com^
+
+# LG Channels (FAST) analytics beacon served through Xumo — same family as the
+# other per-brand Xumo beacons; streaming stays reachable
+||lg-channelplus-eu-beacons.xumo.com^
 
 # Alphonso = LG's ACR ("Live Plus" content recognition)
 ||alphonso.tv^
@@ -191,9 +199,9 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 # ================= HISENSE (VIDAA) =================
 
 # --- Telemetry / diagnostic journals ---
-||ter-jrnl-eu.vidaahub.com^
-||exc-jrnl-eu.vidaahub.com^
-||policy-jrnl-eu.vidaahub.com^
+# Per-region journal hosts (ter-/exc-/policy-jrnl-<cc>; EU variants are what
+# VIDAA sets in Europe — roles confirmed by the Nov 2026 VIDAA teardown)
+# [pi-hole] AdGuard-only regex rule omitted: /^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\.vidaahub\.com$/
 ||api-logsdk.hismarttv.com^
 ||unified-ter-na.hismarttv.com^
 ||unified-ter.hismarttv.com^
@@ -303,8 +311,8 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||ravm.tv^
 ||acr.roku.com^
 ||roku.adsmeasurement.com^
-# Shared Nielsen ad-measurement platform (roku./vizio./samsungads. tenants)
-||admeasurement.com^
+# Shared ad-measurement platform (Kochava). Per-tenant rows only — the zone
+# itself is NOT blocked wholesale (non-TV tenants live there too).
 ||roku-beacons.xumo.com^
 ||ravm-staging.data.roku.com^
 # NOTE: do NOT copy HaGeZi's canary hosts — `h4g3z1-native*` under *.web.app in
@@ -330,6 +338,9 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||device-messaging-na.amazon.com^
 ||devicemessaging.us-east-1.amazon.com^
 ||mas-sdk.amazon.com^
+# ACR ingest — Fire TV's own content-recognition server (Northeastern 2026
+# "Watching the Watchers" study; ACR only, streaming unaffected)
+||gateway-ink.amazon.com^
 
 # ================= PHILIPS (Titan OS / Net TV) =================
 

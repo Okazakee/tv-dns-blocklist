@@ -1,5 +1,32 @@
 # Changelog
 
+## v2026.12.11 — monthly maintenance + research pass
+
+- **Fire TV (default)** — added `gateway-ink.amazon.com`, Fire TV's ACR ingest
+  server per the Northeastern 2026 "Watching the Watchers" study. ACR only;
+  streaming unaffected.
+- **LG (default)** — added `lgads.adsmeasurement.com` (LG Ads tenant on the
+  shared adsmeasurement.com platform, mirroring the samsungads./vizio./roku.
+  rows) and `lg-channelplus-eu-beacons.xumo.com` (LG Channels FAST analytics,
+  same family as the other per-brand Xumo beacons). `lgads.tv` stays
+  commented: corporate site, not observed on EU sets.
+- **Bug fix** — the zone row `||admeasurement.com^` (no "s") blocked an
+  unrelated parked domain instead of the `adsmeasurement.com` platform it was
+  meant for. Removed; per-tenant rows remain (the zone is shared with non-TV
+  tenants, so it is deliberately not blocked wholesale). Comment corrected
+  (Kochava platform, not Nielsen).
+- **Hisense (default)** — the three `{ter,exc,policy}-jrnl-eu.vidaahub.com`
+  rows are now one region-agnostic regex
+  `/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\.vidaahub\.com$/` (roles confirmed
+  by the Nov 2026 VIDAA teardown, which also confirmed `acr.unruly.co` /
+  Nexxen ACR — already blocked).
+- **Sources** — added hagezi `native.lgwebos`, furkan-bayrak/lg-tv-blocklist
+  SAFE tier and the Northeastern ACR blocklist to the monthly watch script
+  and `SOURCES.md`.
+- Counts: default 221 blocks + 8 regex + 135 exceptions (364 rules); strict
+  337 blocks + 8 regex + 135 exceptions (480 rules). Generated files rebuilt;
+  validation clean (0 errors, 8 expected KEEP warnings).
+
 ## v2026.11.01 — monthly maintenance
 
 - **Samsung (default)** — added `dls.di.atlas.samsung.com` +
