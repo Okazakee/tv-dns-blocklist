@@ -58,8 +58,6 @@ per-domain evidence (which source named which host) lives in the comments of
 
 - UCL — measuring ACR in smart TVs (arXiv:2409.06203) —
   <https://arxiv.org/abs/2409.06203>
-- THectic-NL/Blocklists — LG ACR enumeration, PR #6 —
-  <https://github.com/THectic-NL/Blocklists/pull/6>
 - Ars Technica — LG TVs tracking user activity even when offline (Sept 2026) —
   <https://arstechnica.com/gadgets/2026/09/lg-tv-shown-capable-of-tracking-user-activity-even-when-offline>
 - chard.org — selectively blocking Samsung TVs —

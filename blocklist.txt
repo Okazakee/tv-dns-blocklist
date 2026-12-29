@@ -1,6 +1,6 @@
 ! ---------------------------------------------------------------------------
 ! Title: TV DNS Blocklist — smart-TV telemetry / ads / ACR (curated)
-! Version: 2026.12.11
+! Version: 2026.12.29
 ! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 ! Expires: 1 day · for AdGuard Home (full Adblock syntax). Pi-hole users: use
 ! the generated pihole/ variant — see README.
@@ -376,6 +376,8 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
 ||sys.tv.india.xiaomi.com^
+! HOWL ad-measurement endpoints (ams/ind/mos/sgp; hagezi native-xiaomi + pro, 2026-12-29)
+/^(?:ams|ind|mos|sgp)-howl\.api\.intl\.miui\.com$/
 
 ! TV backend / content / ad platforms
 ||tvboss.pandora.xiaomi.com^
@@ -703,6 +705,8 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 !||sdkconfig.india.xiaomi.com^
 !||sdkconfig.intl.xiaomi.com^
 !||sdkconfig.rus.xiaomi.com^
+! Mi News feed API (hagezi-pro 2026-12-29; may break Mi News — strict tier only)
+!||api.newsfeed.intl.miui.com^
 
 ! --- Fire TV optional rows ---
 ! Fire TV Channels ad delivery — FAST channels may lose their ad-supported
@@ -711,6 +715,9 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 !||ads.eu.prod.channels.firetv.amazon.dev^
 
 ! --- Hisense optional rows ---
+
+! HiMarket app log — hagezi-pro added it, then removed it within hours (2026-12-29); observe
+!||log.himarket.hismarttv.com^
 
 ! Server-side ad insertion + CTV ad delivery: blocking can stall playback on
 ! some FAST channels (observe first)
@@ -732,6 +739,15 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 !||shop-launcher.hismarttv.com^
 !||picture-shoppingguider.hismarttv.com^
 !||api-shoppingguider-dcdn.hismarttv.com^
+
+! --- Unknown-risk TV/ACR candidates (strict tier only) ---
+! hagezi-pro 2026-12-29; attribution uncertain, excluded from the default tier
+! events.viuing.io — CTV/ACR candidate, attribution uncertain
+!||events.viuing.io^
+! Agora media-SDK crash-dump bucket (not TV-specific)
+!||wb-agora-hydra-crash-dumps-phoenix.s3.amazonaws.com^
+! logscreenc endpoint — attribution uncertain
+!||log.lscreenc.com^
 
 ! Hisense web properties (shop/marketing sites, not TV-side)
 !||analytics.shop.hisense.com^

@@ -1,5 +1,24 @@
 # Changelog
 
+## v2026.12.29 — monthly maintenance
+
+- **Xiaomi (default)** — added the HOWL ad-measurement regex
+  `/^(?:ams|ind|mos|sgp)-howl\.api\.intl\.miui\.com$/` (4/4 hosts resolve;
+  present in hagezi native-xiaomi and pro). Low breakage risk.
+- **Optional / strict tier** — added `events.viuing.io`,
+  `api.newsfeed.intl.miui.com` (Mi News risk), `wb-agora-hydra-crash-dumps-phoenix.s3.amazonaws.com`,
+  `log.lscreenc.com`, and `log.himarket.hismarttv.com` as OPTIONAL rows only;
+  the Hisense HiMarket log endpoint was added by hagezi-pro and removed again
+  within hours, so it stays out of the default tier and is not re-seeded.
+- **Watch/liveness** — liveness check now distinguishes NXDOMAIN (dead
+  candidate) from NODATA (keep; not proof of death) and follows CNAME-only
+  answers. No hosts were pruned in this run.
+- **Sources** — removed THectic-NL smart-tv and acr sources from the watch
+  script and `SOURCES.md` (repository returns 404).
+- Counts: default 221 blocks + 9 regex + 135 exceptions (365 rules); strict
+  342 blocks + 9 regex + 135 exceptions (486 rules). Generated files rebuilt;
+  validation clean (0 errors, 8 expected KEEP warnings).
+
 ## v2026.12.11 — monthly maintenance + research pass
 
 - **Fire TV (default)** — added `gateway-ink.amazon.com`, Fire TV's ACR ingest

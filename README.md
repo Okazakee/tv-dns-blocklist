@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/pihole/allow.tx
 
 *Settings → Lists*: add the blocklist URL as a **blocklist** and the allowlist
 URL as an **allowlist** (subscribed allowlists require Pi-hole v6+), then
-`pihole -g`. The 7 regex rules can't live in a subscribed list — add them via
+`pihole -g`. The 9 regex rules can't live in a subscribed list — add them via
 Pi-hole's regex denylist if you want that coverage.
 
 ### Other DNS filters
@@ -213,6 +213,17 @@ higher-tradeoff entries live in the strict tier (opt-in) instead of in your TV.
   renames them occasionally, so treat every variant as excluded.
 
 ## Verification
+
+**2026-12-29 — monthly maintenance** (v2026.12.29): Xiaomi HOWL ad-measurement
+regex added to the default tier (`ams/ind/mos/sgp-howl.api.intl.miui.com`,
+4/4 resolved); five attribution-uncertain candidates added OPTIONAL/strict
+only (`events.viuing.io`, `api.newsfeed.intl.miui.com`,
+`wb-agora-hydra-crash-dumps-phoenix.s3.amazonaws.com`, `log.lscreenc.com`,
+`log.himarket.hismarttv.com` — the last was added by hagezi-pro and removed
+again within hours, so it is not in the default tier); removed dead
+THectic-NL sources from the watch script and `SOURCES.md`.
+`tools/validate.py` clean — default **221 blocks + 9 regex + 135 exceptions
+(365 rules)**, strict **342 blocks + 9 regex + 135 exceptions (486 rules)**.
 
 **2026-12-11 — maintenance + research pass** (v2026.12.11): Fire TV ACR ingest
 `gateway-ink.amazon.com` (Northeastern 2026 study), LG Ads measurement tenant
