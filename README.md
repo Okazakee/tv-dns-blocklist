@@ -214,6 +214,16 @@ higher-tradeoff entries live in the strict tier (opt-in) instead of in your TV.
 
 ## Verification
 
+**2026-12-30 — liveness prune** (v2026.12.30): removed 5 hosts dead on two
+consecutive liveness runs (`ads-portal-cdn.vidaatv.net`, `rlog_sem.vizio.com`,
+`promotions-prod.smartcasttv.com`, `digitalhomeservices.yahoo.com`,
+`beacon-partner.web.roku.com` — NXDOMAIN on 2026-12-29 and 2026-12-30, public
+DoH confirmed, no watched upstream lists them, no query-log hits). Other
+NXDOMAIN candidates kept (still present upstream, or first seen today) and 20
+NODATA hosts kept. hagezi-pro delta reviewed: 4 new entries, none TV-scoped.
+`tools/validate.py` clean — default **216 blocks + 9 regex + 135 exceptions
+(360 rules)**, strict **337 blocks + 9 regex + 135 exceptions (481 rules)**.
+
 **2026-12-29 — monthly maintenance** (v2026.12.29): Xiaomi HOWL ad-measurement
 regex added to the default tier (`ams/ind/mos/sgp-howl.api.intl.miui.com`,
 4/4 resolved); five attribution-uncertain candidates added OPTIONAL/strict

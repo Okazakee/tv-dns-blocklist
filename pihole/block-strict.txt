@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole blocklist (strict tier) — GENERATED FILE
-# Version: 2026.12.29
+# Version: 2026.12.30
 # Source: blocklist-strict.txt
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
@@ -224,7 +224,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||ad-imp.hismarttv.com^
 ||ad-download.hismarttv.com^
 ||ad-download-mam.hismarttv.com^
-||ads-portal-cdn.vidaatv.net^
 ||tracking-vss.vidaahub.com^
 ||abtest-tv.vidaahub.com^
 
@@ -254,7 +253,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||sstreams.ads.vizio.com^
 ||al-smetrics.vizio.com^
 ||rlog4.vizio.com^
-||rlog_sem.vizio.com^
 ||vizio.adsmeasurement.com^
 # Xumo FAST-platform beacon served to SmartCast sets
 ||vizio-beacons.xumo.com^
@@ -266,10 +264,8 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||personalization-prod.smartcasttv.com^
 ||experiments-prod.smartcasttv.com^
 ||ad-broker-prod.smartcasttv.com^
-||promotions-prod.smartcasttv.com^
 
 # Legacy VIA/VIA+ era (pre-SmartCast sets, ~2013-2015)
-||digitalhomeservices.yahoo.com^
 ||widgets.yahoo.com^
 
 # ================= ROKU =================
@@ -288,7 +284,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||cloudservices.roku.com^
 ||analytics.roku.com^
 ||beacon.web.roku.com^
-||beacon-partner.web.roku.com^
 ||pixel.web.roku.com^
 ||customer-feedbacks.web.roku.com^
 ||amoeba-plus.web.roku.com^

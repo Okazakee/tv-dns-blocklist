@@ -1,5 +1,26 @@
 # Changelog
 
+## v2026.12.30 — pruned dead hosts
+
+- **Pruned (default + strict)** — removed 5 hosts dead on two consecutive
+  liveness runs (2026-12-29 and 2026-12-30, NXDOMAIN confirmed via public DoH),
+  absent from every watched upstream list and unseen in the AdGuard query log:
+  `ads-portal-cdn.vidaatv.net`, `rlog_sem.vizio.com`,
+  `promotions-prod.smartcasttv.com`, `digitalhomeservices.yahoo.com`,
+  `beacon-partner.web.roku.com`.
+- **Kept as candidates** — other NXDOMAIN hosts stay: those still carried
+  upstream (`amoeba-plus.web.roku.com`, `gamespromotion.samsungcloudsolution.com`,
+  `musicid.samsungcloudsolution.com`, `notify.firetv.bugsnag.appstore.a2z.com`,
+  `rdx2.nextlgsdp.com`, `track.sr.roku.com`, `mistat.intl.miui.com.edgesuite.net`)
+  plus today's first-seen NXDOMAIN hosts; 20 NODATA hosts kept (not proof of
+  death).
+- **Upstream review** — hagezi-pro added 4 entries, none TV-device scoped
+  (`measurement.us.lg.com` is LG.com website analytics; two generic S3 buckets;
+  one random `.cfd` NXDOMAIN) → no additions.
+- Counts: default 216 blocks + 9 regex + 135 exceptions (360 rules); strict
+  337 blocks + 9 regex + 135 exceptions (481 rules). Generated files rebuilt;
+  validation clean (0 errors, expected KEEP warnings).
+
 ## v2026.12.29 — monthly maintenance
 
 - **Xiaomi (default)** — added the HOWL ad-measurement regex
