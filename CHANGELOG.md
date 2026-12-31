@@ -1,5 +1,26 @@
 # Changelog
 
+## v2026.12.31 — HaGeZi mirror move, dead-host prune
+
+- **Sources** — the `hagezi/dns-blocklists` GitHub repository was removed
+  (raw and API return 404 for every list); the maintained upstream is the
+  GitLab mirror `gitlab.com/hagezi/mirror` (`dns-blocklists/adblock/*.txt`).
+  Watch script URLs updated, `SOURCES.md` credits updated. Added the
+  ipanalytics Hisense/VIDAA AdGuard list to the watched sources.
+- **Pruned (default + strict)** — removed 2 hosts NXDOMAIN on two consecutive
+  liveness runs (2026-12-30 and 2026-12-31, Google DoH Status 3 confirmed),
+  absent from every watched upstream list and with 0 hits in the AdGuard
+  query log: `ad-eng-bl.prod.rpay.int.roku.com`,
+  `data.mistat.intl.miui.com`. The other 11 NXDOMAIN hosts stay (still
+  carried upstream); 20 NODATA hosts kept (not proof of death).
+- **Upstream review** — hagezi-pro delta +21/−2 (21 not covered by us): all
+  generic ad-exchange / tracking ELB hosts (`adx-vpc-winners-*`, `jads`,
+  `telemetry-collector-*`, `sas-ads-*`, `us-ad-ssp-tracker-*`) and random
+  DGA-looking zones; none TV-device scoped → no additions.
+- Counts: default 214 blocks + 9 regex + 135 exceptions (358 rules); strict
+  335 blocks + 9 regex + 135 exceptions (479 rules). Generated files rebuilt;
+  validation clean (0 errors, 8 expected KEEP warnings).
+
 ## v2026.12.30 — pruned dead hosts
 
 - **Pruned (default + strict)** — removed 5 hosts dead on two consecutive

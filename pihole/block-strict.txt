@@ -299,7 +299,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ||ads.gcp.roku.com^
 ||ads.rokuapi.net^
 ||adsmanager.roku.com^
-||ad-eng-bl.prod.rpay.int.roku.com^
 ||adeng-identity-prod3.bdp.roku.com^
 
 # --- ACR (Roku's own) + ad measurement ---
@@ -357,7 +356,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 # Tracking / telemetry ingest
 ||mitv.tracking.intl.miui.com^
 ||tracking.intl.miui.com^
-||data.mistat.intl.miui.com^
 ||mistat.intl.miui.com.edgesuite.net^
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^

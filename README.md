@@ -214,6 +214,17 @@ higher-tradeoff entries live in the strict tier (opt-in) instead of in your TV.
 
 ## Verification
 
+**2026-12-31 — HaGeZi mirror move + liveness prune** (v2026.12.31): the
+`hagezi/dns-blocklists` GitHub repo went 404 (all six watched HaGeZi lists
+failed to fetch); switched the watch script and `SOURCES.md` to the
+maintained GitLab mirror `gitlab.com/hagezi/mirror`, added the ipanalytics
+Hisense/VIDAA list to the watch. Removed 2 hosts NXDOMAIN on 2026-12-30 and
+2026-12-31 (`ad-eng-bl.prod.rpay.int.roku.com`, `data.mistat.intl.miui.com`),
+absent from every watched upstream and with 0 query-log hits. hagezi-pro
+delta reviewed: 21 new entries, none TV-scoped. `tools/validate.py` clean —
+default **214 blocks + 9 regex + 135 exceptions (358 rules)**, strict
+**335 blocks + 9 regex + 135 exceptions (479 rules)**.
+
 **2026-12-30 — liveness prune** (v2026.12.30): removed 5 hosts dead on two
 consecutive liveness runs (`ads-portal-cdn.vidaatv.net`, `rlog_sem.vizio.com`,
 `promotions-prod.smartcasttv.com`, `digitalhomeservices.yahoo.com`,
