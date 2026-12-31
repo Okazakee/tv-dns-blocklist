@@ -1,6 +1,6 @@
 ! ---------------------------------------------------------------------------
 ! TV telemetry / ads / ACR blocklist — STRICT TIER (generated file)
-! Version: 2026.12.30
+! Version: 2026.12.31
 ! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 ! For AdGuard Home (or any engine with full Adblock syntax; Pi-hole users:
 ! use the generated pihole/ variants — see README)

@@ -1,6 +1,6 @@
 ! ---------------------------------------------------------------------------
 ! Title: TV DNS Blocklist — smart-TV telemetry / ads / ACR (curated)
-! Version: 2026.12.30
+! Version: 2026.12.31
 ! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 ! Expires: 1 day · for AdGuard Home (full Adblock syntax). Pi-hole users: use
 ! the generated pihole/ variant — see README.

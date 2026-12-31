@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole blocklist (strict tier) — GENERATED FILE
-# Version: 2026.12.30
+# Version: 2026.12.31
 # Source: blocklist-strict.txt
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
