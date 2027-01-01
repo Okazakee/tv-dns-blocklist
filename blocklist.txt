@@ -1,6 +1,6 @@
 ! ---------------------------------------------------------------------------
 ! Title: TV DNS Blocklist — smart-TV telemetry / ads / ACR (curated)
-! Version: 2026.12.31
+! Version: 2027.01.01
 ! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 ! Expires: 1 day · for AdGuard Home (full Adblock syntax). Pi-hole users: use
 ! the generated pihole/ variant — see README.
@@ -365,7 +365,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 ! Tracking / telemetry ingest
 ||mitv.tracking.intl.miui.com^
 ||tracking.intl.miui.com^
-||mistat.intl.miui.com.edgesuite.net^
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
 ||sys.tv.india.xiaomi.com^

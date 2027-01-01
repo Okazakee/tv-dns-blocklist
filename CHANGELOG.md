@@ -4,6 +4,28 @@ Releases use tags in the form `vYYYY.MM.DD`, and the same version appears in
 the header of every published list. Generated files (`blocklist-strict.txt`
 and `pihole/*`) are rebuilt from `blocklist.txt` with the scripts in `tools/`.
 
+## v2027.01.01: dead-host prune
+
+- **Pruned (default and strict):** removed
+  `mistat.intl.miui.com.edgesuite.net`, NXDOMAIN on three consecutive liveness
+  runs (2026-12-30, 2026-12-31, 2027-01-01; confirmed with Google DoH status 3),
+  absent from every watched upstream list and never seen in the AdGuard query
+  log. The parent `data.mistat.intl.miui.com` was pruned on 2026-12-31.
+- **Kept as candidates:** the other 10 NXDOMAIN hosts stay (still carried
+  upstream); 20 NODATA hosts stay (not proof of death).
+- **Upstream review:** hagezi-pro delta +3/-1 (`ayxitirioai.shop`,
+  `exchange.maleviziotis.gr`, `unllcvntubiah.site` added;
+  `skyprep-filepicker-uploads.s3.amazonaws.com` dropped, never carried by us):
+  generic scam/malware zones, none TV-device scoped, so no additions.
+- **Querylog review (11 Dec 2026 - 1 Jan 2027):** no new device-side telemetry
+  family beyond what is already blocked. VIDAA hosts still uncovered
+  (`layout-ui-eu`, `ccd-az`, `voice-eu`, `delivery-ccd*`, `dualstack-common`)
+  are launcher/UI, voice and app-boot paths with documented breakage risk; left
+  out as before.
+- Counts: default 213 blocks + 9 regex + 135 exceptions (357 rules); strict
+  334 blocks + 9 regex + 135 exceptions (478 rules). Generated files rebuilt;
+  validation clean (0 errors, 8 expected KEEP warnings).
+
 ## v2026.12.31: HaGeZi mirror move and dead-host prune
 
 - **Sources:** the `hagezi/dns-blocklists` GitHub repository was removed (raw

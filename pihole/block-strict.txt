@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole blocklist (strict tier) — GENERATED FILE
-# Version: 2026.12.31
+# Version: 2027.01.01
 # Source: blocklist-strict.txt
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
@@ -356,7 +356,6 @@ ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv
 # Tracking / telemetry ingest
 ||mitv.tracking.intl.miui.com^
 ||tracking.intl.miui.com^
-||mistat.intl.miui.com.edgesuite.net^
 ||sdkconfig.ad.intl.xiaomi.com^
 ||sdkconfig.ad.xiaomi.com^
 ||sys.tv.india.xiaomi.com^
