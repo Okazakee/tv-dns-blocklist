@@ -156,29 +156,43 @@ thumbnails, recommendations, legacy services, and some app keepalives. Updates,
 DRM and playback, boot connectivity, app stores, and accounts remain protected.
 A list that bricks the TV is a bug, not a tier.
 
-The strict file is generated. Edit `blocklist.txt`, then run:
+The strict file is generated. Edit `data/rules.toml`, then run:
 
 ```bash
-python3 tools/build-strict.py
-python3 tools/build-pihole.py
+python3 tools/build.py
 ```
 
-CI fails if a generated file is out of sync with its source.
+CI fails if a generated file is out of sync with its source. See
+[`data/schema.md`](data/schema.md) for the canonical database schema and
+[`docs/phase-01-migration.md`](docs/phase-01-migration.md) for the migration
+and rollback notes.
 
 ## Repository layout
 
 ```text
 tv-dns-blocklist/
-├── blocklist.txt          # default tier (source of truth)
+├── data/
+│   ├── rules.toml         # canonical machine-readable rule database
+│   └── schema.md          # field and validation reference
+├── blocklist.txt          # default tier (generated)
 ├── blocklist-strict.txt   # strict tier (generated)
 ├── pihole/
 │   ├── block.txt          # default tier, Pi-hole variant (generated)
 │   ├── block-strict.txt   # strict tier, Pi-hole variant (generated)
 │   └── allow.txt          # KEEP-WORKING hosts as allowlist (generated)
 ├── tools/
-│   ├── build-strict.py    # regenerates blocklist-strict.txt
-│   ├── build-pihole.py    # regenerates the pihole/ files
+│   ├── build.py           # deterministic generator; validates before writing
+│   ├── import_legacy.py   # one-time baseline importer (not run by CI)
 │   └── validate.py        # validation, run in CI
+├── tests/
+│   ├── fixtures/
+│   │   ├── baseline-e552a9b/       # immutable historical snapshot
+│   │   ├── baseline-ff57c5f/       # current-main acceptance snapshot
+│   │   └── exception-matrix-20261231.csv
+│   ├── integration/       # optional Docker engine equivalence checks
+│   └── test_phase01.py    # regression and equivalence tests
+├── docs/
+│   └── phase-01-migration.md
 ├── .github/workflows/validate.yml
 ├── SOURCES.md             # sources and credits
 ├── CHANGELOG.md           # per-release changes and audit notes
@@ -193,7 +207,7 @@ Documented breakage beats coverage.
 - A host with documented breakage never enters the default list.
 - If a host must stay reachable, it gets an `$important` exception.
 - Anything that turns out to break gets narrowed to the exact subdomain or
-  removed, with the reason documented in `blocklist.txt`.
+  removed, with the reason documented in `data/rules.toml`.
 - Higher-tradeoff entries go to the strict tier instead of the default list.
 
 ## Limitations
@@ -223,12 +237,14 @@ Documented breakage beats coverage.
   safety reviewed host by host against documented breakage reports. Device
   verification on real sets is still pending, so treat these sections as
   evidence-based.
-- **Strict tier (2026-09-23):** generated from `blocklist.txt`, checked for
-  malformed rules and block/exception overlap, and load-tested in a throwaway
-  AdGuard Home instance.
-- **Automated:** CI runs `tools/validate.py` on every push and pull request.
-  It checks rule syntax and normalization, duplicates, KEEP protection, and a
-  rule-by-rule diff of every generated file against its source.
+- **Strict tier (2026-09-23):** generated from the canonical rule set, checked
+  for malformed rules and block/exception overlap, and load-tested in a
+  throwaway AdGuard Home instance.
+- **Automated:** CI runs `tools/build.py`, the unit/regression test suite, and
+  `tools/validate.py` on every push and pull request. It checks rule syntax
+  and normalization, duplicates, KEEP protection, database schema rules,
+  deterministic regeneration, and a rule-by-rule diff of every generated file
+  against the committed artifacts and the `e552a9b` baseline fixture.
 
 Detailed per-release audit notes and host counts are in
 [CHANGELOG.md](CHANGELOG.md).

@@ -1,10 +1,10 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole blocklist (default tier) — GENERATED FILE
 # Version: 2027.01.01
-# Source: blocklist.txt
+# Source: data/rules.toml
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
-# GENERATED — do not edit. Edit blocklist.txt, then run: python3 tools/build-pihole.py
+# GENERATED — do not edit. Edit data/rules.toml, then run: python3 tools/build.py
 #
 # Pi-hole variant of the blocklist.txt list. Pi-hole gravity supports plain domains
 # and the wildcard rule ||domain^ only, so the AdGuard-only parts are handled
