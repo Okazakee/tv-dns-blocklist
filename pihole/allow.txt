@@ -1,10 +1,10 @@
 # ---------------------------------------------------------------------------
 # TV DNS Blocklist — Pi-hole KEEP-WORKING allowlist — GENERATED FILE
 # Version: 2027.01.01
-# Source: blocklist.txt (KEEP-WORKING exceptions)
+# Source: data/rules.toml (KEEP-WORKING exceptions)
 # Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
 #
-# GENERATED — do not edit. Run: python3 tools/build-pihole.py
+# GENERATED — do not edit. Run: python3 tools/build.py
 #
 # Add this file as a *subscribed allowlist* (Pi-hole v6+; Settings → Lists).
 # Its entries are exact domains and take precedence over subscribed

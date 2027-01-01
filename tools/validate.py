@@ -25,6 +25,7 @@ from __future__ import annotations
 import ipaddress
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -236,44 +237,112 @@ def counts_line(name: str, data: dict) -> str:
     )
 
 
+def check_database(root: Path) -> None:
+    """Validate the canonical TOML database and its consistency with artifacts."""
+    db_path = root / "data" / "rules.toml"
+    if not db_path.exists():
+        err(db_path, None, "canonical database missing")
+        return
+    try:
+        with db_path.open("rb") as fh:
+            db = tomllib.load(fh)
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        err(db_path, None, f"database cannot be parsed: {exc}")
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build  # local import avoids a module cycle; build imports validate lazily
+
+    db_errors = build.validate_db(db)
+    for message in db_errors:
+        err(db_path, None, f"database: {message}")
+    if db_errors:
+        return
+    try:
+        expected = build.render_all(db)
+    except Exception as exc:  # noqa: BLE001
+        err(db_path, None, f"database render failed: {exc}")
+        return
+    for rel, content in expected.items():
+        artifact = root / rel
+        if artifact.exists() and artifact.read_text(encoding="utf-8") != content:
+            err(artifact, None, f"artifact does not match data/rules.toml output for {rel}")
+
+
+class ValidationResult:
+    def __init__(self, errors: list[str], warnings: list[str], default: dict, strict: dict):
+        self.errors = errors
+        self.warnings = warnings
+        self.default = default
+        self.strict = strict
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+
+def run_validation(root: Path | None = None, quiet: bool = False) -> ValidationResult:
+    """Run all artifact checks against `root` (default: repository root).
+
+    `quiet` suppresses the human-readable report; errors/warnings are returned.
+    """
+    global ROOT, DEFAULT, STRICT, PIHOLE, errors, warnings
+    previous = (ROOT, DEFAULT, STRICT, PIHOLE, errors, warnings)
+    try:
+        if root is not None:
+            ROOT = Path(root)
+            DEFAULT = ROOT / "blocklist.txt"
+            STRICT = ROOT / "blocklist-strict.txt"
+            PIHOLE = ROOT / "pihole"
+        errors = []
+        warnings = []
+
+        for path in (DEFAULT, STRICT, PIHOLE / "block.txt", PIHOLE / "block-strict.txt", PIHOLE / "allow.txt"):
+            if not path.exists():
+                err(path, None, "file missing")
+
+        default = parse(DEFAULT)
+        strict = parse(STRICT)
+        check_file(DEFAULT, default)
+        check_file(STRICT, strict)
+        check_strict(default, strict)
+        check_pihole(default, strict)
+        check_versions(DEFAULT.read_text())
+        check_database(ROOT)
+
+        # sanity ranges
+        if len(default["blocks"]) < 100:
+            warn(DEFAULT, None, f"suspiciously few block rules ({len(default['blocks'])})")
+        if len(default["exceptions"]) < 50:
+            warn(DEFAULT, None, f"suspiciously few exceptions ({len(default['exceptions'])})")
+        if len(strict["blocks"]) < len(default["blocks"]):
+            err(STRICT, None, "strict tier has fewer block rules than the default tier")
+
+        result = ValidationResult(list(errors), list(warnings), default, strict)
+        if not quiet:
+            print("== TV DNS Blocklist validation ==")
+            print(counts_line("default", default))
+            print(counts_line("strict ", strict))
+            print(
+                f"pihole : block {len(parse_plain(PIHOLE / 'block.txt'))} · "
+                f"block-strict {len(parse_plain(PIHOLE / 'block-strict.txt'))} · "
+                f"allow {len(parse_plain(PIHOLE / 'allow.txt'))}"
+            )
+            for w in warnings:
+                print(f"WARN  {w}")
+            for e in errors:
+                print(f"ERROR {e}")
+            if errors:
+                print(f"FAILED — {len(errors)} error(s), {len(warnings)} warning(s)")
+            else:
+                print(f"OK — 0 errors, {len(warnings)} warning(s)")
+        return result
+    finally:
+        ROOT, DEFAULT, STRICT, PIHOLE, errors, warnings = previous
+
+
 def main() -> int:
-    for path in (DEFAULT, STRICT, PIHOLE / "block.txt", PIHOLE / "block-strict.txt", PIHOLE / "allow.txt"):
-        if not path.exists():
-            err(path, None, "file missing")
-
-    default = parse(DEFAULT)
-    strict = parse(STRICT)
-    check_file(DEFAULT, default)
-    check_file(STRICT, strict)
-    check_strict(default, strict)
-    check_pihole(default, strict)
-    check_versions(DEFAULT.read_text())
-
-    # sanity ranges
-    if len(default["blocks"]) < 100:
-        warn(DEFAULT, None, f"suspiciously few block rules ({len(default['blocks'])})")
-    if len(default["exceptions"]) < 50:
-        warn(DEFAULT, None, f"suspiciously few exceptions ({len(default['exceptions'])})")
-    if len(strict["blocks"]) < len(default["blocks"]):
-        err(STRICT, None, "strict tier has fewer block rules than the default tier")
-
-    print("== TV DNS Blocklist validation ==")
-    print(counts_line("default", default))
-    print(counts_line("strict ", strict))
-    print(
-        f"pihole : block {len(parse_plain(PIHOLE / 'block.txt'))} · "
-        f"block-strict {len(parse_plain(PIHOLE / 'block-strict.txt'))} · "
-        f"allow {len(parse_plain(PIHOLE / 'allow.txt'))}"
-    )
-    for w in warnings:
-        print(f"WARN  {w}")
-    for e in errors:
-        print(f"ERROR {e}")
-    if errors:
-        print(f"FAILED — {len(errors)} error(s), {len(warnings)} warning(s)")
-        return 1
-    print(f"OK — 0 errors, {len(warnings)} warning(s)")
-    return 0
+    result = run_validation()
+    return 0 if result.ok else 1
 
 
 if __name__ == "__main__":

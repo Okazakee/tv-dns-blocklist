@@ -18,12 +18,13 @@ jobs:
           python-version: "3.12"
 
       - name: Regenerate derived files
-        run: |
-          python3 tools/build-strict.py
-          python3 tools/build-pihole.py
+        run: python3 tools/build.py
 
       - name: Derived files must match the committed ones
         run: git diff --exit-code
 
       - name: Validate lists
         run: python3 tools/validate.py
+
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tests -v

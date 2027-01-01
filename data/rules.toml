@@ -1,0 +1,7753 @@
+schema_version = 1
+dataset_version = "2027.01.01"
+baseline_commit = "e552a9bf4f66dc6760b4ff714e9b73ec95285910"
+current_baseline_commit = "ff57c5f655391334a495005ff58b556f5b948b0a"
+title = "TV DNS Blocklist — smart-TV telemetry / ads / ACR (curated)"
+homepage = "https://github.com/Okazakee/tv-dns-blocklist"
+license = "MIT"
+
+[import_provenance]
+type = "legacy-import"
+ref = "git:e552a9bf4f66dc6760b4ff714e9b73ec95285910"
+reconciliation = "git:ff57c5f655391334a495005ff58b556f5b948b0a"
+audit = "tests/fixtures/exception-matrix-20261231.csv"
+note = "Phase 0/1 migrated baseline reconciled with current main; block metadata not yet independently verified."
+
+[headers]
+standard = '''
+! ---------------------------------------------------------------------------
+! Title: TV DNS Blocklist — smart-TV telemetry / ads / ACR (curated)
+! Version: {version}
+! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
+! Expires: 1 day · for AdGuard Home (full Adblock syntax). Pi-hole users: use
+! the generated pihole/ variant — see README.
+! Scope: first-party analytics/spy endpoints of Sony BRAVIA, LG webOS,
+!        Samsung Tizen, Hisense VIDAA, Vizio SmartCast (Inscape), Roku,
+!        Amazon Fire TV, Philips (Titan OS / Net TV), Xiaomi Mi TV and
+!        Panasonic VIERA — incl. their ACR partners (Samba TV, Alphonso,
+!        Inscape, Roku ACR, Amazon ACR, Samsung Ads), ad delivery systems and
+!        broadcast/HbbTV tracking.
+! Verified: against live DNS traffic of the Sony + LG TVs on this network
+!        (AdGuard Home query log) + community lists + platform recon reports +
+!        DNS resolution checks (blocked targets resolve pre-enable, KEEP set
+!        resolves). Other brands: no device of those platforms on this network
+!        yet — rows are evidence-based (vendor policy docs, UCL ACR study
+!        arXiv 2409.06203, HaGeZi/Perflyst/1Hosts/ipanalytics, netify.ai, CT
+!        logs) and deliberately exclude every host with a documented
+!        breakage. Update/store/DRM/second-screen/voice endpoints are
+!        explicitly NOT blocked (allow exceptions included for the critical
+!        ones).
+! Sources: every source, linked, in SOURCES.md —
+!        https://github.com/Okazakee/tv-dns-blocklist/blob/main/SOURCES.md
+! ---------------------------------------------------------------------------'''
+strict = '''
+! ---------------------------------------------------------------------------
+! TV telemetry / ads / ACR blocklist — STRICT TIER (generated file)
+! Version: {version}
+! Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
+! For AdGuard Home (or any engine with full Adblock syntax; Pi-hole users:
+! use the generated pihole/ variants — see README)
+!
+! GENERATED — do not edit by hand. Edit data/rules.toml, then run:
+!   python3 tools/build.py
+!
+! STRICT = the default list + every OPTIONAL row enabled + extra dead-HbbTV,
+! measurement-zone, app-telemetry and generic-ad rules. Expect degraded
+! features: notices, ThinQ/IoT extras, store thumbnails, recommendations,
+! legacy services and some app keepalives stop working.
+! Updates, DRM/playback, boot connectivity, app stores and accounts are STILL
+! protected — a list that bricks the TV is a bug, not a tier.
+! Left out on purpose even here (breaks the app, not "strict"):
+!   api.distribution.hulu.com, tv-static.scdn.co (Spotify artwork),
+!   xml.opera.com (Opera TV store).
+! Sources: full linked list in SOURCES.md —
+!   https://github.com/Okazakee/tv-dns-blocklist/blob/main/SOURCES.md
+! ---------------------------------------------------------------------------'''
+pihole_block = '''
+# ---------------------------------------------------------------------------
+# TV DNS Blocklist — Pi-hole blocklist ({tier} tier) — GENERATED FILE
+# Version: {version}
+# Source: data/rules.toml
+# Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
+#
+# GENERATED — do not edit. Edit data/rules.toml, then run: python3 tools/build.py
+#
+# Pi-hole variant of the {variant} list. Pi-hole gravity supports plain domains
+# and the wildcard rule ||domain^ only, so the AdGuard-only parts are handled
+# like this:
+#   · @@ ... $important exceptions -> pihole/allow.txt (add it as a subscribed
+#     allowlist — Pi-hole v6+)
+#   · regex rules are omitted (commented where they occur; they need Pi-hole's
+#     own regex denylist, which cannot be shipped inside a subscribed list)
+# Everything below is the source list minus those parts.
+# ---------------------------------------------------------------------------'''
+pihole_allow = '''
+# ---------------------------------------------------------------------------
+# TV DNS Blocklist — Pi-hole KEEP-WORKING allowlist — GENERATED FILE
+# Version: {version}
+# Source: data/rules.toml (KEEP-WORKING exceptions)
+# Homepage: https://github.com/Okazakee/tv-dns-blocklist · License: MIT
+#
+# GENERATED — do not edit. Run: python3 tools/build.py
+#
+# Add this file as a *subscribed allowlist* (Pi-hole v6+; Settings → Lists).
+# Its entries are exact domains and take precedence over subscribed
+# blocklists, protecting updates/OTA, app stores, DRM/playback, boot
+# connectivity, accounts, time sync, second screen and voice hosts.
+# ---------------------------------------------------------------------------'''
+
+[layout]
+trailing_comments = '''
+
+! ================= KEEP WORKING (do NOT block) =================
+! Sony:  info.update.sony.net · www.sony.net · update.biv.sony.tv ·
+!        reg.biv.sony.tv · service.biv.sony.tv · api.erabu.sony.tv ·
+!        metadata.erabu.sony.tv · ssm*.internet.sony.tv (base) ·
+!        www.sony.com · portal.store.sonyentertainmentnetwork.com
+! LG:    su.lge.com · su-ssl.lge.com · snu.lge.com · nsu.lge.com
+!        (+dev) · lgappstv.com (base) · lgtvsdp.com (base: second screen /
+!        mobile app) · ngfts.lge.com (bare: store thumbnails) ·
+!        rdx2.lgtvsdp.com · lgtvonline.lge.com · eic-ngfts.lge.com ·
+!        lgrecommends.lgappstv.com (Content Store, 2026-10-07) ·
+!        lgsmartweb.com (voice search) · lg.com
+! Samsung: cdn.samsungcloudsolution.com (connectivity check + app boot +
+!        update check) · time.samsungcloudsolution.com (+.net) ·
+!        otnprd8/9/10/11.samsungcloudsolution.net · otn.samsungcloudcdn.com ·
+!        www.samsungotn.net / samsungotn.net (firmware OTA) ·
+!        osb-ussvc(.v2) + osb-apps(.v2) + gpm.samsungqbe.com (TV Plus +
+!        app store/auth) · configprd/lcprd1/lcprd2.samsungcloudsolution.net ·
+!        sso.internetat.tv · sc-auth/eu-auth2.samsungosp.com (account) ·
+!        samsungapps.com (base + api/hub/img/iap: store install/purchase) ·
+!        d1oxlq5h9kq8q5.cloudfront.net (store icons) · ns11.whois.co.kr ·
+!        www.samsungrm.net (remote support) · tvpnlinupepgp{eu,us} + fc +
+!        ghsimgstore.samsungcloud.tv (TV Plus EPG / UI images) ·
+!        account.samsung.com / samsungcloud.com · ivi-time.
+!        samsungcloudsolution.net · DRM/PlayReady licences (never block).
+! Hisense: upgrade-eu.hismarttv.com · ota-tv.vidaahub.com ·
+!        download-upgrade.hismarttv.com · cdn-plugin-sync-upgrade-juui ·
+!        appstore-vidaa.vidaahub.com · app-appstore.hismarttv.com ·
+!        hub-msg/params-msg-eu.vidaahub.com · msg-eu/auth-phone-eu/
+!        auth-account.hismarttv.com · vod-strm.vidaahub.com ·
+!        drm.hismarttv.com · voiceservice-eu/home-launcher/synctime ·
+!        my.vidaa.com · castreceiver.vidaatv.net
+! Vizio: api/images/announcements/scfs/platform.vizio.com ·
+!        vizio.pool.ntp.org (hardcoded NTP) · osu.vudip.vizio.com ·
+!        prod.{device-registration,redwolf,cs}.*.vizio.com ·
+!        api/user-authorization-prod/video-api-prod/watchfreeplus-epg-prod/
+!        voice-search-prod/catalog-prod.smartcasttv.com
+! Roku:  api.roku.com · api.rokutime.com · image.roku.com ·
+!        therokuchannel.roku.com · api.rpay.roku.com · rpm.billing.roku.com ·
+!        tvupdate.roku.com · channels.roku.com · configsvc.cs.roku.com ·
+!        {themes-service,api2,navigation,epgreg,playback-detail}.sr.roku.com ·
+!        tis/voice-public.cti.roku.com · prod.mobile.roku.com · my.roku.com
+! Fire TV: fireoscaptiveportal.com · firetvcaptiveportal.com ·
+!        dp-discovery-na-ext/dcape-na/arcus-uswest.amazon.com ·
+!        api.amazonalexa.com · avs-alexa-18-na.amazon.com · ftvr-na.amazon.com ·
+!        msh/mas-ext/mas-ssr/fls-na.amazon.com · softwareupdates.amazon.com ·
+!        amzdigital-a.akamaihd.net · atv-ps.amazon.com · api.amazonvideo.com ·
+!        appstore.amazon.com · ftv-smtv.ntp-fireos.com · amazonadsi-a.akamaihd.net
+! Philips: deviceportal.nettvservices.com · epg.corio.com · api.titanos.tv ·
+!        www.ecdinterface.philips.com (Hue bridge)
+! Xiaomi: market.xiaomi.com (app store) · ota.ptqy.gitv.tv ·
+!        account.xiaomi.com · tvepg.pandora.xiaomi.com · video.kts.g.mi.com ·
+!        api.io.mi.com · authbe.sec.intl.miui.com
+! Panasonic: mhc-ajax-eu(-s2)/mhc-xpana-eu(-s2).myhomescreen.tv
+!
+! Not DNS-blockable (handle at router/firewall if wanted):
+! - LG hardcoded OTA fallback IP 156.147.69.32:8080
+! - TV DoH/DoT bootstrap to 8.8.8.8 / 1.1.1.1 on tcp:443 + tcp/udp:853
+!   (Tizen/SmartCast/VIDAA sets are known to ignore DHCP DNS — NAT-redirect
+!    :53 and drop 443/853 to public resolvers on the TV VLAN for coverage)
+!
+! Verified 2026-09-22 (Sony+LG, live AdGuard): all KEEP domains resolve
+! normally; every blocked entry returns 0.0.0.0; TV traffic covered.
+! Verified 2026-09-23 (Samsung + multi-brand, resolution-level): blocked rows
+! resolve upstream (so the filter takes effect once enabled), KEEP rows
+! resolve; no device of those platforms on this network yet.
+! Verified 2026-10-07 (LG webOS, live device): store-required hosts moved to
+! KEEP (rdx2.lgtvsdp.com, lgtvonline.lge.com, eic-ngfts.lge.com,
+! lgrecommends.lgappstv.com) — Content Store works, control hosts still
+! blocked.
+! ---------------------------------------------------------------------------'''
+pihole_keep_summary = '''
+# ===== KEEP-WORKING EXCEPTIONS ({keep_count}) → moved to pihole/allow.txt; add it as a subscribed allowlist ====='''
+
+[[rules]]
+id = "block-ndmdhs-com"
+order = 10
+action = "block"
+match = "subtree"
+value = "ndmdhs.com"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! ================= SONY BRAVIA =================
+
+! Sony measurement / config-distribution backends (observed live:
+! meta/bda/cdn/cert-cdn/image.iac + cfgdst endpoints; Netify: Sony-owned)'''
+
+[[rules]]
+id = "block-samba-tv"
+order = 20
+action = "block"
+match = "subtree"
+value = "samba.tv"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Samba TV ACR (Sony partner since 2013; observed live: platform/preferences/
+! api.cid + tvp from both TV and app; this is the content-fingerprinting spy)'''
+
+[[rules]]
+id = "block-call-me-sel-sony-com"
+order = 30
+action = "block"
+match = "subtree"
+value = "call.me.sel.sony.com"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Ad / promo / legacy telemetry endpoints'''
+
+[[rules]]
+id = "block-social-biv-sony-tv"
+order = 40
+action = "block"
+match = "subtree"
+value = "social.biv.sony.tv"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sonybivstatic-a-akamaihd-net"
+order = 50
+action = "block"
+match = "subtree"
+value = "sonybivstatic-a.akamaihd.net"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-bravia-dl-playstation-net"
+order = 60
+action = "block"
+match = "subtree"
+value = "bravia.dl.playstation.net"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-flingo-tv"
+order = 70
+action = "block"
+match = "subtree"
+value = "flingo.tv"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-facemap-foldlife-net"
+order = 80
+action = "block"
+match = "subtree"
+value = "facemap.foldlife.net"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad8641f3cff742de893d919add74c2bb-ssm1-internet-sony-tv"
+order = 90
+action = "block"
+match = "exact"
+value = "ad8641f3cff742de893d919add74c2bb.ssm1.internet.sony.tv"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Device-hashed ad endpoints (exact, from SmartTV blocklists)'''
+
+[[rules]]
+id = "block-ad8641f3cff742de893d919add74c2bb-ssm2-internet-sony-tv"
+order = 100
+action = "block"
+match = "exact"
+value = "ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "regex-startad-0-9a-f-32-ssm-123"
+order = 110
+action = "block"
+match = "regex"
+value = "/^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$/"
+tiers = ["standard", "strict"]
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Same pattern, any future device hash:'''
+
+[[rules]]
+id = "block-lgsmartad-com"
+order = 120
+action = "block"
+match = "subtree"
+value = "lgsmartad.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= LG webOS =================
+
+! LG ad servers'''
+
+[[rules]]
+id = "block-cjpowercast-com"
+order = 130
+action = "block"
+match = "subtree"
+value = "cjpowercast.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-smartclip-net"
+order = 140
+action = "block"
+match = "subtree"
+value = "smartclip.net"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-smartclip-com"
+order = 150
+action = "block"
+match = "subtree"
+value = "smartclip.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-yumenetworks-com"
+order = 160
+action = "block"
+match = "subtree"
+value = "yumenetworks.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-lgads-adsmeasurement-com"
+order = 170
+action = "block"
+match = "subtree"
+value = "lgads.adsmeasurement.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! LG Ads tenant on the shared adsmeasurement.com platform (samsungads./vizio./
+! roku. tenants are blocked in their own sections; lgads.tv itself is NOT
+! blocked — corporate site, not observed on EU sets)'''
+
+[[rules]]
+id = "block-lg-channelplus-eu-beacons-xumo-com"
+order = 180
+action = "block"
+match = "subtree"
+value = "lg-channelplus-eu-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! LG Channels (FAST) analytics beacon served through Xumo — same family as the
+! other per-brand Xumo beacons; streaming stays reachable'''
+
+[[rules]]
+id = "block-alphonso-tv"
+order = 190
+action = "block"
+match = "subtree"
+value = "alphonso.tv"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Alphonso = LG's ACR ("Live Plus" content recognition)'''
+
+[[rules]]
+id = "block-lgtvcommon-com"
+order = 200
+action = "block"
+match = "subtree"
+value = "lgtvcommon.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! LG CDP (Content Discovery Platform): beacons, nudge/promo, recommendations,
+! user-profile + usage-pattern profiling, ad + ACR overlay services, launcher
+! callbacks, rdxd/uploadd telemetry. (Includes aic.* / eic.* prefixes.)'''
+
+[[rules]]
+id = "block-rdx2-nextlgsdp-com"
+order = 210
+action = "block"
+match = "subtree"
+value = "rdx2.nextlgsdp.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Telemetry upload (crash + usage, rdxd/uploadd) on newer webOS'''
+
+[[rules]]
+id = "block-ad-lgappstv-com"
+order = 220
+action = "block"
+match = "subtree"
+value = "ad.lgappstv.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Recommender-data + service endpoints
+! rdx2.lgtvsdp.com · lgtvonline.lge.com → moved to KEEP-WORKING (2026-10-07):
+! the Content Store fails with -102 when they are blocked (live-verified).
+
+! LG Content Store ad/stats endpoints (store itself stays reachable)'''
+
+[[rules]]
+id = "block-ibs-lgappstv-com"
+order = 230
+action = "block"
+match = "subtree"
+value = "ibs.lgappstv.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ibis-lgappstv-com"
+order = 240
+action = "block"
+match = "subtree"
+value = "ibis.lgappstv.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ibsstat-lgappstv-com"
+order = 250
+action = "block"
+match = "subtree"
+value = "ibsstat.lgappstv.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-eic-gfts-lge-com"
+order = 260
+action = "block"
+match = "subtree"
+value = "eic-gfts.lge.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Recommendation/AI-platform asset + telemetry workers'''
+
+[[rules]]
+id = "block-aic-gfts-lge-com"
+order = 270
+action = "block"
+match = "subtree"
+value = "aic-gfts.lge.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-aic-ngfts-lge-com"
+order = 280
+action = "block"
+match = "subtree"
+value = "aic-ngfts.lge.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-qt2-ngfts-lge-com"
+order = 290
+action = "block"
+match = "subtree"
+value = "qt2-ngfts.lge.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ueiwsp-com"
+order = 300
+action = "block"
+match = "subtree"
+value = "ueiwsp.com"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! eic-ngfts.lge.com → moved to KEEP-WORKING (2026-10-07, Content Store).
+
+! Ad-tech/telemetry domain from two independent non-breaking lists'''
+
+[[rules]]
+id = "regex-start-a-z0-9-2-4--ad-lgsmar"
+order = 310
+action = "block"
+match = "regex"
+value = "/^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$/"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! LG recommendation + ad/telemetry backends behind AWS (per-country records,
+! all live-verified; source: Sept 2026 LG-TV investigation cross-referenced via
+! THectic-NL/Blocklists — every pattern resolves only for provisioned country
+! codes, so no wildcard risk)
+! lgrecommends.lgappstv.com → moved to KEEP-WORKING (2026-10-07, Content Store).'''
+
+[[rules]]
+id = "regex-start-a-z0-9-2-4--info-lgsm"
+order = 320
+action = "block"
+match = "regex"
+value = "/^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$/"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "regex-start-a-z0-9-2-4--rdx2-lgtv"
+order = 330
+action = "block"
+match = "regex"
+value = "/^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$/"
+tiers = ["standard", "strict"]
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samsungacr-com"
+order = 340
+action = "block"
+match = "subtree"
+value = "samsungacr.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= SAMSUNG (Tizen) =================
+
+! --- ACR / viewing-data (Samsung Ads' own fingerprinting; study-confirmed) ---
+
+! ACR log ingestion + config pipeline (log-1/2/3, log-ingestion, -eu, -sa,
+! -v2-ap2, log-config, targeted-config-test, dev hosts). Whole zone is ACR.'''
+
+[[rules]]
+id = "block-acr0-samsungcloudsolution-com"
+order = 350
+action = "block"
+match = "subtree"
+value = "acr0.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ACR client endpoint on 2016+ sets; acr<N> is the documented pattern'''
+
+[[rules]]
+id = "regex-startacr-0-9-samsungcloud"
+order = 360
+action = "block"
+match = "regex"
+value = "/^acr[0-9]+\\.samsungcloudsolution\\.com$/"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-au-prd-samsungcloud-tv"
+order = 370
+action = "block"
+match = "subtree"
+value = "acr-au-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Per-region ACR ingest (Tizen). Parent samsungcloud.tv is NOT blocked
+! (TV Plus EPG / UI images live there — see KEEP list)'''
+
+[[rules]]
+id = "block-acr-br-prd-samsungcloud-tv"
+order = 380
+action = "block"
+match = "subtree"
+value = "acr-br-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-ca-prd-samsungcloud-tv"
+order = 390
+action = "block"
+match = "subtree"
+value = "acr-ca-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-eu-prd-samsungcloud-tv"
+order = 400
+action = "block"
+match = "subtree"
+value = "acr-eu-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-in-prd-samsungcloud-tv"
+order = 410
+action = "block"
+match = "subtree"
+value = "acr-in-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-kr-prd-samsungcloud-tv"
+order = 420
+action = "block"
+match = "subtree"
+value = "acr-kr-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-mx-prd-samsungcloud-tv"
+order = 430
+action = "block"
+match = "subtree"
+value = "acr-mx-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-nz-prd-samsungcloud-tv"
+order = 440
+action = "block"
+match = "subtree"
+value = "acr-nz-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-us-prd-samsungcloud-tv"
+order = 450
+action = "block"
+match = "subtree"
+value = "acr-us-prd.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "regex-startacr--a-z0-9-2-4--prd"
+order = 460
+action = "block"
+match = "regex"
+value = "/^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$/"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Same pattern, any future/other region:'''
+
+[[rules]]
+id = "block-infolink-pavv-co-kr"
+order = 470
+action = "block"
+match = "subtree"
+value = "infolink.pavv.co.kr"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Legacy InfoLink beacon/ACR (2013-2015 F/H-series; bursts of ~10k queries/10min)
+! NOTE: on UE40F5500-class sets the app store/login used it — whitelist this
+! line if you own that generation and the store/login breaks.'''
+
+[[rules]]
+id = "block-pavv-co-kr"
+order = 480
+action = "block"
+match = "subtree"
+value = "pavv.co.kr"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samsungads-com"
+order = 490
+action = "block"
+match = "subtree"
+value = "samsungads.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Samsung Ads / AdGear ad delivery ---
+
+! Ad decisioning, config, events, ad-server/ad-tracker, SSP/DSP, UDW'''
+
+[[rules]]
+id = "block-samsungadhub-com"
+order = 500
+action = "block"
+match = "subtree"
+value = "samsungadhub.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samsungtvads-com"
+order = 510
+action = "block"
+match = "subtree"
+value = "samsungtvads.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvx-adgrx-com"
+order = 520
+action = "block"
+match = "subtree"
+value = "tvx.adgrx.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adgrx-com"
+order = 530
+action = "block"
+match = "subtree"
+value = "adgrx.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sspapi-prd-samsungrs-com"
+order = 540
+action = "block"
+match = "subtree"
+value = "sspapi-prd.samsungrs.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adconsent-samsungrs-com"
+order = 550
+action = "block"
+match = "subtree"
+value = "adconsent.samsungrs.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samsungads-adsmeasurement-com"
+order = 560
+action = "block"
+match = "subtree"
+value = "samsungads.adsmeasurement.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-img-resize-cdn-prod-samsungnyc-com"
+order = 570
+action = "block"
+match = "subtree"
+value = "img-resize-cdn-prod.samsungnyc.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sca-samsung-com"
+order = 580
+action = "block"
+match = "subtree"
+value = "sca.samsung.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-dls-di-atlas-samsung-com"
+order = 590
+action = "block"
+match = "subtree"
+value = "dls.di.atlas.samsung.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- App/device telemetry, logs, error dumps ---
+
+! Samsung Device Insight data ingestion (GCP endpoints; the atlas.samsung.com
+! apex is NODATA by design — per-host rules only, that zone is mixed)'''
+
+[[rules]]
+id = "block-regi-di-atlas-samsung-com"
+order = 600
+action = "block"
+match = "subtree"
+value = "regi.di.atlas.samsung.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ureca-samsungapps-com"
+order = 610
+action = "block"
+match = "subtree"
+value = "ureca.samsungapps.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! In-app analytics SDK endpoint (Tizen TV apps + Galaxy apps)'''
+
+[[rules]]
+id = "block-devicelog-samsungcloudsolution-net"
+order = 620
+action = "block"
+match = "subtree"
+value = "devicelog.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! On-device logs + error dumps'''
+
+[[rules]]
+id = "block-prderrordumphsm-samsungcloudsolution-com"
+order = 630
+action = "block"
+match = "subtree"
+value = "prderrordumphsm.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-prderrordumpssm-samsungcloudsolution-net"
+order = 640
+action = "block"
+match = "subtree"
+value = "prderrordumpssm.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-musicid-samsungcloudsolution-com"
+order = 650
+action = "block"
+match = "subtree"
+value = "musicid.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Audio-fingerprint / music-ID service (ACR-adjacent)'''
+
+[[rules]]
+id = "block-vdterms-samsungcloudsolution-com"
+order = 660
+action = "block"
+match = "subtree"
+value = "vdterms.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Viewing-data terms/consent endpoint (ACR/ads onboarding)'''
+
+[[rules]]
+id = "block-sas-samsungcloudsolution-com"
+order = 670
+action = "block"
+match = "subtree"
+value = "sas.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Samsung analytics service host + game promo beacons + service-window host'''
+
+[[rules]]
+id = "block-gamespromotion-samsungcloudsolution-com"
+order = 680
+action = "block"
+match = "subtree"
+value = "gamespromotion.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-svwindow-samsungcloudsolution-com"
+order = 690
+action = "block"
+match = "subtree"
+value = "svwindow.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpnlogopus-samsungcloud-tv"
+order = 700
+action = "block"
+match = "subtree"
+value = "tvpnlogopus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Samsung TV Plus session/log beacons (streaming itself keeps working) ---'''
+
+[[rules]]
+id = "block-tvpnlogopeu-samsungcloud-tv"
+order = 710
+action = "block"
+match = "subtree"
+value = "tvpnlogopeu.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpnlogosus-samsungcloud-tv"
+order = 720
+action = "block"
+match = "subtree"
+value = "tvpnlogosus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpnlogodus-samsungcloud-tv"
+order = 730
+action = "block"
+match = "subtree"
+value = "tvpnlogodus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpndynamiclogopus-samsungcloud-tv"
+order = 740
+action = "block"
+match = "subtree"
+value = "tvpndynamiclogopus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpndynamiclogopeu-samsungcloud-tv"
+order = 750
+action = "block"
+match = "subtree"
+value = "tvpndynamiclogopeu.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvpndynamiclogosus-samsungcloud-tv"
+order = 760
+action = "block"
+match = "subtree"
+value = "tvpndynamiclogosus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-qoe-samsungcloud-tv"
+order = 770
+action = "block"
+match = "subtree"
+value = "qoe.samsungcloud.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-connecttv-pelmorex-com"
+order = 780
+action = "block"
+match = "subtree"
+value = "connecttv.pelmorex.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Third-party / legacy beacons observed from Samsung sets ---
+
+! Weather app (Pelmorex/The Weather Network) tracking'''
+
+[[rules]]
+id = "block-samsung-beacons-xumo-com"
+order = 790
+action = "block"
+match = "subtree"
+value = "samsung-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Xumo FAST-platform beacon served to Samsung TV Plus surfaces'''
+
+[[rules]]
+id = "block-premium-videos-telly-com"
+order = 800
+action = "block"
+match = "subtree"
+value = "premium-videos.telly.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Legacy "Telly" premium-video beacon'''
+
+[[rules]]
+id = "block-log-internetat-tv"
+order = 810
+action = "block"
+match = "subtree"
+value = "log.internetat.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Legacy Internet@TV app/game telemetry (login host sso.* stays reachable)'''
+
+[[rules]]
+id = "block-game-internetat-tv"
+order = 820
+action = "block"
+match = "subtree"
+value = "game.internetat.tv"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-pipeaota-com"
+order = 830
+action = "block"
+match = "subtree"
+value = "pipeaota.com"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Legacy AOTA beacon'''
+
+[[rules]]
+id = "regex-start-a-z-pu-samsungelectro"
+order = 840
+action = "block"
+match = "regex"
+value = "/^[a-z]pu\\.samsungelectronics\\.com$/"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! TV-side ping/telemetry beacons (single letter + "pu"; apex NOT blocked)'''
+
+[[rules]]
+id = "block-test-samsungrm-net"
+order = 850
+action = "block"
+match = "subtree"
+value = "test.samsungrm.net"
+tiers = ["standard", "strict"]
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Remote-management *test/staging* endpoint (production www.samsungrm.net kept)'''
+
+[[rules]]
+id = "regex-start-policy-ter-exc--jrnl"
+order = 860
+action = "block"
+match = "regex"
+value = "/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\\.vidaahub\\.com$/"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= HISENSE (VIDAA) =================
+
+! --- Telemetry / diagnostic journals ---
+! Per-region journal hosts (ter-/exc-/policy-jrnl-<cc>; EU variants are what
+! VIDAA sets in Europe — roles confirmed by the Nov 2026 VIDAA teardown)'''
+
+[[rules]]
+id = "block-api-logsdk-hismarttv-com"
+order = 870
+action = "block"
+match = "subtree"
+value = "api-logsdk.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-unified-ter-na-hismarttv-com"
+order = 880
+action = "block"
+match = "subtree"
+value = "unified-ter-na.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-unified-ter-hismarttv-com"
+order = 890
+action = "block"
+match = "subtree"
+value = "unified-ter.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-unified-exc-hismarttv-com"
+order = 900
+action = "block"
+match = "subtree"
+value = "unified-exc.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-cloudfalcon-hismarttv-com"
+order = 910
+action = "block"
+match = "subtree"
+value = "api-cloudfalcon.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-gps-eu-hismarttv-com"
+order = 920
+action = "block"
+match = "subtree"
+value = "api-gps-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-gps-na-hismarttv-com"
+order = 930
+action = "block"
+match = "subtree"
+value = "api-gps-na.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-gps-em-hismarttv-com"
+order = 940
+action = "block"
+match = "subtree"
+value = "api-gps-em.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-rpt-ads-vidaahub-com"
+order = 950
+action = "block"
+match = "subtree"
+value = "rpt-ads.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Ad / monetization / reporting backends ---'''
+
+[[rules]]
+id = "block-rsc-ads-vidaahub-com"
+order = 960
+action = "block"
+match = "subtree"
+value = "rsc-ads.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-rpt-mntz-vidaahub-com"
+order = 970
+action = "block"
+match = "subtree"
+value = "rpt-mntz.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-rsc-mntz-vidaahub-com"
+order = 980
+action = "block"
+match = "subtree"
+value = "rsc-mntz.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-rpt-mntz-azure-vidaahub-com"
+order = 990
+action = "block"
+match = "subtree"
+value = "rpt-mntz-azure.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-monetization-ad-tracking-prod-eu-c-az-vidaahub-com"
+order = 1000
+action = "block"
+match = "subtree"
+value = "monetization-ad-tracking.prod-eu-c.az.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-monetization-tenant-ads-prod-eu-c-az-vidaahub-com"
+order = 1010
+action = "block"
+match = "subtree"
+value = "monetization-tenant-ads.prod-eu-c.az.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-privacy-vidaahub-com"
+order = 1020
+action = "block"
+match = "subtree"
+value = "ads-privacy.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-cmp-hismarttv-com"
+order = 1030
+action = "block"
+match = "subtree"
+value = "ad-cmp.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-imp-hismarttv-com"
+order = 1040
+action = "block"
+match = "subtree"
+value = "ad-imp.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-download-hismarttv-com"
+order = 1050
+action = "block"
+match = "subtree"
+value = "ad-download.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-download-mam-hismarttv-com"
+order = 1060
+action = "block"
+match = "subtree"
+value = "ad-download-mam.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tracking-vss-vidaahub-com"
+order = 1070
+action = "block"
+match = "subtree"
+value = "tracking-vss.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-abtest-tv-vidaahub-com"
+order = 1080
+action = "block"
+match = "subtree"
+value = "abtest-tv.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-recommend-ui-vidaahub-com"
+order = 1090
+action = "block"
+match = "subtree"
+value = "recommend-ui.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Recommendation / promo / shopping surfaces (home-screen promos) ---'''
+
+[[rules]]
+id = "block-sttc-az-recommend-ui-vidaahub-com"
+order = 1100
+action = "block"
+match = "subtree"
+value = "sttc-az-recommend-ui.vidaahub.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-recommender-launcher-hismarttv-com"
+order = 1110
+action = "block"
+match = "subtree"
+value = "recommender-launcher.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-4know-eu-hismarttv-com"
+order = 1120
+action = "block"
+match = "subtree"
+value = "api-4know-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-shoppingguider-hismarttv-com"
+order = 1130
+action = "block"
+match = "subtree"
+value = "api-shoppingguider.hismarttv.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-hisense-beacons-xumo-com"
+order = 1140
+action = "block"
+match = "subtree"
+value = "hisense-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- FAST / third-party trackers observed on VIDAA sets ---'''
+
+[[rules]]
+id = "block-hisense-lite-beacons-xumo-com"
+order = 1150
+action = "block"
+match = "subtree"
+value = "hisense-lite-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-acr-unruly-co"
+order = 1160
+action = "block"
+match = "subtree"
+value = "acr.unruly.co"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-thetake-com"
+order = 1170
+action = "block"
+match = "subtree"
+value = "api.thetake.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-trvdp-com"
+order = 1180
+action = "block"
+match = "subtree"
+value = "trvdp.com"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-de-ioam-de"
+order = 1190
+action = "block"
+match = "subtree"
+value = "de.ioam.de"
+tiers = ["standard", "strict"]
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tvinteractive-tv"
+order = 1200
+action = "block"
+match = "subtree"
+value = "tvinteractive.tv"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= VIZIO (SmartCast / Inscape) =================
+
+! Inscape = Vizio's ACR/measurement subsidiary. Whole tvinteractive.tv zone is
+! ACR capture/control/metadata (incl. Project OAR addressable-ad consortium).'''
+
+[[rules]]
+id = "block-ads-vizio-com"
+order = 1210
+action = "block"
+match = "subtree"
+value = "ads.vizio.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Vizio-branded ad + telemetry endpoints'''
+
+[[rules]]
+id = "block-sstreams-ads-vizio-com"
+order = 1220
+action = "block"
+match = "subtree"
+value = "sstreams.ads.vizio.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-al-smetrics-vizio-com"
+order = 1230
+action = "block"
+match = "subtree"
+value = "al-smetrics.vizio.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-rlog4-vizio-com"
+order = 1240
+action = "block"
+match = "subtree"
+value = "rlog4.vizio.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-vizio-adsmeasurement-com"
+order = 1250
+action = "block"
+match = "subtree"
+value = "vizio.adsmeasurement.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-vizio-beacons-xumo-com"
+order = 1260
+action = "block"
+match = "subtree"
+value = "vizio-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Xumo FAST-platform beacon served to SmartCast sets'''
+
+[[rules]]
+id = "block-impression-proxy-prod-smartcasttv-com"
+order = 1270
+action = "block"
+match = "subtree"
+value = "impression-proxy-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! SmartCast ad/telemetry subdomains (per-host — the rest of the zone is
+! functional: API, playback, EPG, catalog, voice search stay reachable)'''
+
+[[rules]]
+id = "block-content-engagement-metrics-smartcasttv-com"
+order = 1280
+action = "block"
+match = "subtree"
+value = "content-engagement-metrics.smartcasttv.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-personalization-prod-smartcasttv-com"
+order = 1290
+action = "block"
+match = "subtree"
+value = "personalization-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-experiments-prod-smartcasttv-com"
+order = 1300
+action = "block"
+match = "subtree"
+value = "experiments-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-broker-prod-smartcasttv-com"
+order = 1310
+action = "block"
+match = "subtree"
+value = "ad-broker-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-widgets-yahoo-com"
+order = 1320
+action = "block"
+match = "subtree"
+value = "widgets.yahoo.com"
+tiers = ["standard", "strict"]
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Legacy VIA/VIA+ era (pre-SmartCast sets, ~2013-2015)'''
+
+[[rules]]
+id = "block-logs-roku-com"
+order = 1330
+action = "block"
+match = "subtree"
+value = "logs.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= ROKU =================
+
+! --- Telemetry / logging (Scribe + Cooper log fleet and friends) ---'''
+
+[[rules]]
+id = "block-track-sr-roku-com"
+order = 1340
+action = "block"
+match = "subtree"
+value = "track.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-traces-sr-roku-com"
+order = 1350
+action = "block"
+match = "subtree"
+value = "traces.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-bif-sr-roku-com"
+order = 1360
+action = "block"
+match = "subtree"
+value = "bif.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-userdata-sr-roku-com"
+order = 1370
+action = "block"
+match = "subtree"
+value = "userdata.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-logs-sr-roku-com"
+order = 1380
+action = "block"
+match = "subtree"
+value = "logs.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-item-tracking-dev-sr-roku-com"
+order = 1390
+action = "block"
+match = "subtree"
+value = "item-tracking.dev.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-assets-sr-roku-com"
+order = 1400
+action = "block"
+match = "subtree"
+value = "assets.sr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-amarillo-sb-roku-com"
+order = 1410
+action = "block"
+match = "subtree"
+value = "amarillo.sb.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samples-voice-cti-roku-com"
+order = 1420
+action = "block"
+match = "subtree"
+value = "samples.voice.cti.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-cloudservices-roku-com"
+order = 1430
+action = "block"
+match = "subtree"
+value = "cloudservices.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-analytics-roku-com"
+order = 1440
+action = "block"
+match = "subtree"
+value = "analytics.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-beacon-web-roku-com"
+order = 1450
+action = "block"
+match = "subtree"
+value = "beacon.web.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-pixel-web-roku-com"
+order = 1460
+action = "block"
+match = "subtree"
+value = "pixel.web.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-customer-feedbacks-web-roku-com"
+order = 1470
+action = "block"
+match = "subtree"
+value = "customer-feedbacks.web.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-amoeba-plus-web-roku-com"
+order = 1480
+action = "block"
+match = "subtree"
+value = "amoeba-plus.web.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-wwwimg-roku-com"
+order = 1490
+action = "block"
+match = "subtree"
+value = "wwwimg.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-lat-services-api-data-roku-com"
+order = 1500
+action = "block"
+match = "subtree"
+value = "lat-services.api.data.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-roku-com"
+order = 1510
+action = "block"
+match = "subtree"
+value = "ads.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Ad framework / home-screen ads ---'''
+
+[[rules]]
+id = "block-ads-us-east-1-delivery-roku-com"
+order = 1520
+action = "block"
+match = "subtree"
+value = "ads-us-east-1.delivery.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adservices-roku-com"
+order = 1530
+action = "block"
+match = "subtree"
+value = "adservices.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-advertising-roku-com"
+order = 1540
+action = "block"
+match = "subtree"
+value = "advertising.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-advertising-us-east-1-msc-roku-com"
+order = 1550
+action = "block"
+match = "subtree"
+value = "advertising.us-east-1.msc.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-gcp-roku-com"
+order = 1560
+action = "block"
+match = "subtree"
+value = "ads.gcp.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-rokuapi-net"
+order = 1570
+action = "block"
+match = "subtree"
+value = "ads.rokuapi.net"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adsmanager-roku-com"
+order = 1580
+action = "block"
+match = "subtree"
+value = "adsmanager.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adeng-identity-prod3-bdp-roku-com"
+order = 1590
+action = "block"
+match = "subtree"
+value = "adeng-identity-prod3.bdp.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ravm-tv"
+order = 1600
+action = "block"
+match = "subtree"
+value = "ravm.tv"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- ACR (Roku's own) + ad measurement ---'''
+
+[[rules]]
+id = "block-acr-roku-com"
+order = 1610
+action = "block"
+match = "subtree"
+value = "acr.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-roku-adsmeasurement-com"
+order = 1620
+action = "block"
+match = "subtree"
+value = "roku.adsmeasurement.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-roku-beacons-xumo-com"
+order = 1630
+action = "block"
+match = "subtree"
+value = "roku-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Shared ad-measurement platform (Kochava). Per-tenant rows only — the zone
+! itself is NOT blocked wholesale (non-TV tenants live there too).'''
+
+[[rules]]
+id = "block-ravm-staging-data-roku-com"
+order = 1640
+action = "block"
+match = "subtree"
+value = "ravm-staging.data.roku.com"
+tiers = ["standard", "strict"]
+vendor = "Roku"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-device-metrics-us-amazon-com"
+order = 1650
+action = "block"
+match = "subtree"
+value = "device-metrics-us.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! NOTE: do NOT copy HaGeZi's canary hosts — `h4g3z1-native*` under *.web.app in
+! any brand variant and either form (`h4g3z1-native.roku.web.app` or
+! `h4g3z1-native-roku.web.app`): false-positive test domains, not trackers.
+! Upstream renames them occasionally; treat every variant as excluded.
+
+! ================= AMAZON FIRE TV =================
+
+! --- Device telemetry / ACR / crash reporting (low breakage risk) ---'''
+
+[[rules]]
+id = "block-unagi-amazon-com"
+order = 1660
+action = "block"
+match = "subtree"
+value = "unagi.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-minerva-devices-a2z-com"
+order = 1670
+action = "block"
+match = "subtree"
+value = "minerva.devices.a2z.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-insights-video-a2z-com"
+order = 1680
+action = "block"
+match = "subtree"
+value = "insights.video.a2z.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-notify-firetv-bugsnag-appstore-a2z-com"
+order = 1690
+action = "block"
+match = "subtree"
+value = "notify.firetv.bugsnag.appstore.a2z.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-bugs-firebat-prime-video-amazon-dev"
+order = 1700
+action = "block"
+match = "subtree"
+value = "bugs.firebat.prime-video.amazon.dev"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mobileanalytics-us-east-1-amazonaws-com"
+order = 1710
+action = "block"
+match = "subtree"
+value = "mobileanalytics.us-east-1.amazonaws.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d3p8zr0ffa9t17-cloudfront-net"
+order = 1720
+action = "block"
+match = "subtree"
+value = "d3p8zr0ffa9t17.cloudfront.net"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-web-diagnostic-networking-aws-dev"
+order = 1730
+action = "block"
+match = "subtree"
+value = "web.diagnostic.networking.aws.dev"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-statsig-com"
+order = 1740
+action = "block"
+match = "subtree"
+value = "api.statsig.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mobile-collector-newrelic-com"
+order = 1750
+action = "block"
+match = "subtree"
+value = "mobile-collector.newrelic.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-config-ioam-de"
+order = 1760
+action = "block"
+match = "subtree"
+value = "config.ioam.de"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-device-messaging-na-amazon-com"
+order = 1770
+action = "block"
+match = "subtree"
+value = "device-messaging-na.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-devicemessaging-us-east-1-amazon-com"
+order = 1780
+action = "block"
+match = "subtree"
+value = "devicemessaging.us-east-1.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mas-sdk-amazon-com"
+order = 1790
+action = "block"
+match = "subtree"
+value = "mas-sdk.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-gateway-ink-amazon-com"
+order = 1800
+action = "block"
+match = "subtree"
+value = "gateway-ink.amazon.com"
+tiers = ["standard", "strict"]
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! ACR ingest — Fire TV's own content-recognition server (Northeastern 2026
+! "Watching the Watchers" study; ACR only, streaming unaffected)'''
+
+[[rules]]
+id = "block-ads-titanos-tv"
+order = 1810
+action = "block"
+match = "subtree"
+value = "ads.titanos.tv"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= PHILIPS (Titan OS / Net TV) =================
+
+! Titan OS (2024+ TP Vision platform) ad + promo surfaces'''
+
+[[rules]]
+id = "block-philips-android-promo-titanos-tv"
+order = 1820
+action = "block"
+match = "subtree"
+value = "philips-android-promo.titanos.tv"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-android-promo-titanos-tv"
+order = 1830
+action = "block"
+match = "subtree"
+value = "android-promo.titanos.tv"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-philips-beacons-xumo-com"
+order = 1840
+action = "block"
+match = "subtree"
+value = "philips-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Xumo FAST-platform beacon served to Titan OS sets'''
+
+[[rules]]
+id = "block-ad-nettvservices-com"
+order = 1850
+action = "block"
+match = "subtree"
+value = "ad.nettvservices.com"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Legacy Saphi / Net TV (ZEASN-CORIO portal stack; ad endpoints named by
+! TP Vision's own "Smart TV Platform providers" document)'''
+
+[[rules]]
+id = "block-legacyportal-nettvservices-com"
+order = 1860
+action = "block"
+match = "subtree"
+value = "legacyportal.nettvservices.com"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-nettv-corio-com"
+order = 1870
+action = "block"
+match = "subtree"
+value = "nettv.corio.com"
+tiers = ["standard", "strict"]
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mitv-tracking-intl-miui-com"
+order = 1880
+action = "block"
+match = "subtree"
+value = "mitv.tracking.intl.miui.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= XIAOMI (Mi TV / PatchWall) =================
+
+! Tracking / telemetry ingest'''
+
+[[rules]]
+id = "block-tracking-intl-miui-com"
+order = 1890
+action = "block"
+match = "subtree"
+value = "tracking.intl.miui.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sdkconfig-ad-intl-xiaomi-com"
+order = 1900
+action = "block"
+match = "subtree"
+value = "sdkconfig.ad.intl.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sdkconfig-ad-xiaomi-com"
+order = 1910
+action = "block"
+match = "subtree"
+value = "sdkconfig.ad.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sys-tv-india-xiaomi-com"
+order = 1920
+action = "block"
+match = "subtree"
+value = "sys.tv.india.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "regex-start-ams-ind-mos-sgp--how"
+order = 1930
+action = "block"
+match = "regex"
+value = "/^(?:ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$/"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! HOWL ad-measurement endpoints (ams/ind/mos/sgp; hagezi native-xiaomi + pro, 2026-12-29)'''
+
+[[rules]]
+id = "block-tvboss-pandora-xiaomi-com"
+order = 1940
+action = "block"
+match = "subtree"
+value = "tvboss.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! TV backend / content / ad platforms'''
+
+[[rules]]
+id = "block-pull-mitv-pandora-xiaomi-com"
+order = 1950
+action = "block"
+match = "subtree"
+value = "pull.mitv.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-dvb-pandora-xiaomi-com"
+order = 1960
+action = "block"
+match = "subtree"
+value = "dvb.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ptmi-gitv-pandora-xiaomi-com"
+order = 1970
+action = "block"
+match = "subtree"
+value = "ptmi.gitv.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-hook-gitv-pandora-xiaomi-com"
+order = 1980
+action = "block"
+match = "subtree"
+value = "hook.gitv.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adx-tv-mi-com"
+order = 1990
+action = "block"
+match = "subtree"
+value = "adx.tv.mi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-h5-tv-mi-com"
+order = 2000
+action = "block"
+match = "subtree"
+value = "h5.tv.mi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-in-tv-global-mi-com"
+order = 2010
+action = "block"
+match = "subtree"
+value = "in.tv.global.mi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-cupid-ptqy-gitv-tv"
+order = 2020
+action = "block"
+match = "subtree"
+value = "api.cupid.ptqy.gitv.tv"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-pb-bi-gitv-tv"
+order = 2030
+action = "block"
+match = "subtree"
+value = "pb.bi.gitv.tv"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tv-app-migc-xiaomi-com"
+order = 2040
+action = "block"
+match = "subtree"
+value = "tv.app.migc.xiaomi.com"
+tiers = ["standard", "strict"]
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-myhomescreen-tv"
+order = 2050
+action = "block"
+match = "subtree"
+value = "myhomescreen.tv"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= PANASONIC VIERA (bonus) =================
+
+! Telemetry / content-collection platform (subtree; the mhc-ajax/mhc-xpana
+! app-start hosts are excepted below)'''
+
+[[rules]]
+id = "block-vindicosuite-com"
+order = 2060
+action = "block"
+match = "subtree"
+value = "vindicosuite.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Ad/analytics beacon (Vindico ad-measurement suite — shared infra)'''
+
+[[rules]]
+id = "block-panasonic-beacons-xumo-com"
+order = 2070
+action = "block"
+match = "subtree"
+value = "panasonic-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Xumo FAST-platform beacon served to VIERA sets'''
+
+[[rules]]
+id = "block-redbutton-adproxy-lb-prod-redbutton-de"
+order = 2080
+action = "block"
+match = "subtree"
+value = "redbutton-adproxy-lb-prod.redbutton.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ========== BROADCAST / HBBTV + MEASUREMENT TRACKERS ==========
+! Hit by TV tuners/HbbTV apps and connected-TV apps. Curated from Perflyst's
+! Smart-TV list (live-verified); its HbbTV entries that no longer resolve
+! (hbbtv-track.redbutton.de, hbbtv-1.eurosport.com, start.digitaltext.rtl.de,
+! hbbtvapp.sonnenklar.tv, nbc-jite.nbcuni.com) were left out.
+
+! Red Button (UK) + HbbTV service front-ends'''
+
+[[rules]]
+id = "block-redbutton-lb-prod-redbutton-de"
+order = 2090
+action = "block"
+match = "subtree"
+value = "redbutton-lb-prod.redbutton.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-redbutton-sim-technik-de"
+order = 2100
+action = "block"
+match = "subtree"
+value = "redbutton.sim-technik.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-hbbtv-extern-fe01-sim-technik-de"
+order = 2110
+action = "block"
+match = "subtree"
+value = "hbbtv-extern-fe01.sim-technik.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-p-hbbtv-superrtl-de"
+order = 2120
+action = "block"
+match = "subtree"
+value = "p-hbbtv.superrtl.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! German broadcaster HbbTV services'''
+
+[[rules]]
+id = "block-hbbtv01p-anixe-net"
+order = 2130
+action = "block"
+match = "subtree"
+value = "hbbtv01p.anixe.net"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-database01p-anixe-net"
+order = 2140
+action = "block"
+match = "subtree"
+value = "database01p.anixe.net"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-tracksrv-zdf-de"
+order = 2150
+action = "block"
+match = "subtree"
+value = "tracksrv.zdf.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ad-71i-de"
+order = 2160
+action = "block"
+match = "subtree"
+value = "ad.71i.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-script-ioam-de"
+order = 2170
+action = "block"
+match = "subtree"
+value = "script.ioam.de"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Audience measurement (AGF/INFOnline, AT Internet, Nielsen)'''
+
+[[rules]]
+id = "block-logs1409-xiti-com"
+order = 2180
+action = "block"
+match = "subtree"
+value = "logs1409.xiti.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-secure-eu-imrworldwide-com"
+order = 2190
+action = "block"
+match = "subtree"
+value = "secure-eu.imrworldwide.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-7345023508-fxmconnect-com"
+order = 2200
+action = "block"
+match = "subtree"
+value = "7345023508.fxmconnect.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Connected-TV app telemetry'''
+
+[[rules]]
+id = "block-7345023508-fxm9485766783-com"
+order = 2210
+action = "block"
+match = "subtree"
+value = "7345023508.fxm9485766783.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-android-tv-beacons-xumo-com"
+order = 2220
+action = "block"
+match = "subtree"
+value = "android-tv-beacons.xumo.com"
+tiers = ["standard", "strict"]
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Xumo FAST-platform beacon shared by Android TV and other CTV builds'''
+
+[[rules]]
+id = "block-hbbtv-track-redbutton-de"
+order = 2230
+action = "block"
+match = "subtree"
+value = "hbbtv-track.redbutton.de"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! ============ STRICT EXTRAS ============
+
+! --- Dead/legacy HbbTV entries skipped from the default list ---'''
+
+[[rules]]
+id = "block-hbbtv-1-eurosport-com"
+order = 2240
+action = "block"
+match = "subtree"
+value = "hbbtv-1.eurosport.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-start-digitaltext-rtl-de"
+order = 2250
+action = "block"
+match = "subtree"
+value = "start.digitaltext.rtl.de"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-hbbtvapp-sonnenklar-tv"
+order = 2260
+action = "block"
+match = "subtree"
+value = "hbbtvapp.sonnenklar.tv"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-nbc-jite-nbcuni-com"
+order = 2270
+action = "block"
+match = "subtree"
+value = "nbc-jite.nbcuni.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-adv-ettoday-net"
+order = 2280
+action = "block"
+match = "subtree"
+value = "adv.ettoday.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ioam-de"
+order = 2290
+action = "block"
+match = "subtree"
+value = "ioam.de"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Measurement zones (the default blocks only the specific hosts) ---'''
+
+[[rules]]
+id = "block-imrworldwide-com"
+order = 2300
+action = "block"
+match = "subtree"
+value = "imrworldwide.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-customerevents-netflix-com"
+order = 2310
+action = "block"
+match = "subtree"
+value = "customerevents.netflix.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Streaming-app telemetry (app-specific; the default leaves apps alone) ---'''
+
+[[rules]]
+id = "block-ichnaea-netflix-com"
+order = 2320
+action = "block"
+match = "subtree"
+value = "ichnaea.netflix.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-settings-crashlytics-com"
+order = 2330
+action = "block"
+match = "subtree"
+value = "settings.crashlytics.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-2mdn-net"
+order = 2340
+action = "block"
+match = "subtree"
+value = "2mdn.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Generic ad networks (most DNS lists already cover these) ---'''
+
+[[rules]]
+id = "block-advertising-com"
+order = 2350
+action = "block"
+match = "subtree"
+value = "advertising.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-googleads-g-doubleclick-net"
+order = 2360
+action = "block"
+match = "subtree"
+value = "googleads.g.doubleclick.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-smartshare-lgtvsdp-com"
+order = 2370
+action = "block"
+match = "subtree"
+value = "smartshare.lgtvsdp.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Skipped/unknown-risk hosts (live or resurrectable; harmless to block) ---'''
+
+[[rules]]
+id = "block-lgad-cjpowercast-com-edgesuite-net"
+order = 2380
+action = "block"
+match = "subtree"
+value = "lgad.cjpowercast.com.edgesuite.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-abtauthprd-samsungcloudsolution-com"
+order = 2390
+action = "block"
+match = "subtree"
+value = "abtauthprd.samsungcloudsolution.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-amauthprd-samsungcloudsolution-com"
+order = 2400
+action = "block"
+match = "subtree"
+value = "amauthprd.samsungcloudsolution.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-hub-samsungyosemite-com"
+order = 2410
+action = "block"
+match = "subtree"
+value = "api-hub.samsungyosemite.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-us-api-samsungyosemite-com"
+order = 2420
+action = "block"
+match = "subtree"
+value = "us-api.samsungyosemite.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-prov-samsungcloudsolution-com"
+order = 2430
+action = "block"
+match = "subtree"
+value = "prov.samsungcloudsolution.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-cdn-samsungcloudsolution-net"
+order = 2440
+action = "block"
+match = "subtree"
+value = "cdn.samsungcloudsolution.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-managed-xmpp-foxtel-com-au"
+order = 2450
+action = "block"
+match = "subtree"
+value = "managed.xmpp.foxtel.com.au"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-foxtel-prod-events-digitalsmiths-net"
+order = 2460
+action = "block"
+match = "subtree"
+value = "foxtel-prod-events.digitalsmiths.net"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-a1-resources-foxtel-com-au"
+order = 2470
+action = "block"
+match = "subtree"
+value = "a1.resources.foxtel.com.au"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-e2-resources-foxtel-com-au"
+order = 2480
+action = "block"
+match = "subtree"
+value = "e2.resources.foxtel.com.au"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-samsungelectronics-com"
+order = 2490
+action = "block"
+match = "subtree"
+value = "samsungelectronics.com"
+tiers = ["strict"]
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Platform zone the default keeps because functional hosts live inside ---'''
+
+[[rules]]
+id = "allow-info-update-sony-net"
+order = 2500
+action = "allow"
+match = "subtree"
+value = "info.update.sony.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Sony firmware update metadata endpoint (update chain)"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+comments_before = '''
+
+! ============= KEEP-WORKING EXCEPTIONS ($important) =============
+! Update chains: never block these even if other lists ever do'''
+
+[[rules]]
+id = "allow-www-sony-net"
+order = 2510
+action = "allow"
+match = "subtree"
+value = "www.sony.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Sony update/support portal (update chain); www host + subdomains allowed"
+category = "Updates/support portal"
+evidence = "device-session-resolution"
+decision = "NARROW"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Narrow to exact @@|www.sony.net^$important unless subdomains are needed"
+
+[[rules]]
+id = "allow-update-biv-sony-tv"
+order = 2520
+action = "allow"
+match = "subtree"
+value = "update.biv.sony.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Bravia update service; Perflyst comment: required for updates"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-reg-biv-sony-tv"
+order = 2530
+action = "allow"
+match = "subtree"
+value = "reg.biv.sony.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Bravia service registration (notracking issue #384)"
+category = "Updates/registration"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-service-biv-sony-tv"
+order = 2540
+action = "allow"
+match = "subtree"
+value = "service.biv.sony.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Bravia service endpoint (notracking issue #384)"
+category = "Updates/service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-api-erabu-sony-tv"
+order = 2550
+action = "allow"
+match = "subtree"
+value = "api.erabu.sony.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Erabu (Sony) API; group comment says update chain, host role not documented"
+category = "Service API"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+notes = "Confirm role; group comment does not explain erabu"
+
+[[rules]]
+id = "allow-metadata-erabu-sony-tv"
+order = 2560
+action = "allow"
+match = "subtree"
+value = "metadata.erabu.sony.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Sony"
+service = "Erabu metadata endpoint; group comment says update chain; conflicts with HaGeZi Pro"
+category = "Service/update metadata"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Document why HaGeZi Pro block is overridden; verify Sony function"
+
+[[rules]]
+id = "allow-su-lge-com"
+order = 2570
+action = "allow"
+match = "subtree"
+value = "su.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update (production)"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-su-ssl-lge-com"
+order = 2580
+action = "allow"
+match = "subtree"
+value = "su-ssl.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update SSL (production)"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-snu-lge-com"
+order = 2590
+action = "allow"
+match = "subtree"
+value = "snu.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update (production)"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-nsu-lge-com"
+order = 2600
+action = "allow"
+match = "subtree"
+value = "nsu.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update (production)"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-su-dev-lge-com"
+order = 2610
+action = "allow"
+match = "subtree"
+value = "su-dev.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update dev/staging"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-snu-dev-lge-com"
+order = 2620
+action = "allow"
+match = "subtree"
+value = "snu-dev.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "LG software update dev/staging"
+category = "Updates/OTA"
+evidence = "device-session-resolution"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-lgtvsdp-com"
+order = 2630
+action = "allow"
+match = "exact"
+value = "lgtvsdp.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "Second-screen base apex; Perflyst comment: blocking breaks LG Content Store (issue #53); exception is exact (single |)"
+category = "Second screen / Content Store"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Exact start-anchored rule avoids shadowing subdomains; real conflict with Perflyst"
+comments_before = '''
+! Apex-only: some community TV lists block the bare lgtvsdp.com (second-screen
+! base). Start-anchored (does not affect subdomains).'''
+
+[[rules]]
+id = "allow-rdx2-lgtvsdp-com"
+order = 2640
+action = "allow"
+match = "subtree"
+value = "rdx2.lgtvsdp.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "Content Store requirement; store fails -102 when blocked"
+category = "Content Store"
+evidence = "device-tested-functional"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Overrides Perflyst/HaGeZi Normal/Pro/LG webOS blocks; justified by live store test"
+comments_before = '''
+
+! Content Store requirements (live-verified 2026-10-07): the store fails with
+! -102 when these are blocked. Community lists may still block them, so the
+! $important exceptions keep the store working for combined setups.'''
+
+[[rules]]
+id = "allow-lgtvonline-lge-com"
+order = 2650
+action = "allow"
+match = "subtree"
+value = "lgtvonline.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "Content Store requirement; store fails -102 when blocked"
+category = "Content Store"
+evidence = "device-tested-functional"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-eic-ngfts-lge-com"
+order = 2660
+action = "allow"
+match = "subtree"
+value = "eic-ngfts.lge.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "Content Store requirement; store fails -102 when blocked"
+category = "Content Store"
+evidence = "device-tested-functional"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-lgrecommends-lgappstv-com"
+order = 2670
+action = "allow"
+match = "subtree"
+value = "lgrecommends.lgappstv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "LG"
+service = "Content Store requirement; store fails -102 when blocked"
+category = "Content Store"
+evidence = "device-tested-functional"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-cdn-samsungcloudsolution-com"
+order = 2680
+action = "allow"
+match = "subtree"
+value = "cdn.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Connectivity check + app boot + update check; Perflyst comment: system update check on UE40F5500"
+category = "Updates/connectivity"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+comments_before = '''
+
+! Samsung: update chain + connectivity check + clock sync'''
+
+[[rules]]
+id = "allow-time-samsungcloudsolution-com"
+order = 2690
+action = "allow"
+match = "subtree"
+value = "time.samsungcloudsolution.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Clock sync; Perflyst comment: blocking breaks Plex/YouTube/Amazon Video on some Samsung TVs"
+category = "Time sync"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-time-samsungcloudsolution-net"
+order = 2700
+action = "allow"
+match = "subtree"
+value = "time.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Clock sync; paired with time.samsungcloudsolution.com"
+category = "Time sync"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-otnprd8-samsungcloudsolution-net"
+order = 2710
+action = "allow"
+match = "subtree"
+value = "otnprd8.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung firmware OTA endpoint; Perflyst comment: required for software update"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-otnprd9-samsungcloudsolution-net"
+order = 2720
+action = "allow"
+match = "subtree"
+value = "otnprd9.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung firmware OTA endpoint; Perflyst comment: required for software update"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-otnprd10-samsungcloudsolution-net"
+order = 2730
+action = "allow"
+match = "subtree"
+value = "otnprd10.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung firmware OTA endpoint; Perflyst comment: required for software update"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-otnprd11-samsungcloudsolution-net"
+order = 2740
+action = "allow"
+match = "subtree"
+value = "otnprd11.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung firmware OTA endpoint; Perflyst comment: required for software update"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-otn-samsungcloudcdn-com"
+order = 2750
+action = "allow"
+match = "subtree"
+value = "otn.samsungcloudcdn.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung OTA CDN; Perflyst comment: prevents updates on UE49KS7000/QE55Q9FNA (issue #60); NXDOMAIN observed 2026-12-31"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Guardrail for older models; NXDOMAIN may be geo/conditional"
+
+[[rules]]
+id = "allow-samsungotn-net"
+order = 2760
+action = "allow"
+match = "subtree"
+value = "samsungotn.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung OTA zone; Perflyst says www.samsungotn.net required for software update"
+category = "Updates/OTA"
+evidence = "community-reported"
+decision = "NARROW"
+regression_risk = "unknown"
+exception_class = "cross_list_shadow"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Zone-wide exception shadows Perflyst block on www.samsungotn.net (intended). Narrow to www.samsungotn.net (and apex if needed) after update-chain test"
+
+[[rules]]
+id = "allow-osb-ussvc-samsungqbe-com"
+order = 2770
+action = "allow"
+match = "subtree"
+value = "osb-ussvc.samsungqbe.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "TV Plus streaming + app store/app-auth service layer"
+category = "TV Plus / app service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+comments_before = '''
+
+! Samsung: TV Plus streaming + app store / app-auth service layer'''
+
+[[rules]]
+id = "allow-osb-ussvc-v2-samsungqbe-com"
+order = 2780
+action = "allow"
+match = "subtree"
+value = "osb-ussvc-v2.samsungqbe.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "TV Plus streaming + app store/app-auth service layer"
+category = "TV Plus / app service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+
+[[rules]]
+id = "allow-osb-apps-samsungqbe-com"
+order = 2790
+action = "allow"
+match = "subtree"
+value = "osb-apps.samsungqbe.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "App store / app-auth service layer"
+category = "App store / app auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+
+[[rules]]
+id = "allow-osb-apps-v2-samsungqbe-com"
+order = 2800
+action = "allow"
+match = "subtree"
+value = "osb-apps-v2.samsungqbe.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "App store / app-auth service layer; conflicts with Perflyst Smart-TV block"
+category = "App store / app auth"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Document why Perflyst block is overridden; no device test"
+
+[[rules]]
+id = "allow-gpm-samsungqbe-com"
+order = 2810
+action = "allow"
+match = "subtree"
+value = "gpm.samsungqbe.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "App store / app-auth service layer (GPM)"
+category = "App store / app auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+
+[[rules]]
+id = "allow-configprd-samsungcloudsolution-net"
+order = 2820
+action = "allow"
+match = "subtree"
+value = "configprd.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung config service; cited as oisd exclusion"
+category = "Config service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+comments_before = '''
+
+! Samsung: config service, liveness ping, account auth, app store, store icons,
+! boot liveness probe, remote support, TV Plus EPG/UI images, account sync'''
+
+[[rules]]
+id = "allow-lcprd1-samsungcloudsolution-net"
+order = 2830
+action = "allow"
+match = "subtree"
+value = "lcprd1.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Liveness ping test (no beaconing) per Perflyst comment"
+category = "Connectivity/liveness"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-lcprd2-samsungcloudsolution-net"
+order = 2840
+action = "allow"
+match = "subtree"
+value = "lcprd2.samsungcloudsolution.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Liveness ping endpoint (pair of lcprd1)"
+category = "Connectivity/liveness"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-sso-internetat-tv"
+order = 2850
+action = "allow"
+match = "subtree"
+value = "sso.internetat.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Legacy Samsung account login"
+category = "Account/auth"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-sc-auth-samsungosp-com"
+order = 2860
+action = "allow"
+match = "subtree"
+value = "sc-auth.samsungosp.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung account authentication"
+category = "Account/auth"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-eu-auth2-samsungosp-com"
+order = 2870
+action = "allow"
+match = "subtree"
+value = "eu-auth2.samsungosp.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung account authentication (EU)"
+category = "Account/auth"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-api-samsungapps-com"
+order = 2880
+action = "allow"
+match = "subtree"
+value = "api.samsungapps.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung Apps API"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-hub-samsungapps-com"
+order = 2890
+action = "allow"
+match = "subtree"
+value = "hub.samsungapps.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung Apps hub"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-img-samsungapps-com"
+order = 2900
+action = "allow"
+match = "subtree"
+value = "img.samsungapps.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung Apps images"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-iap-samsungapps-com"
+order = 2910
+action = "allow"
+match = "subtree"
+value = "iap.samsungapps.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung Apps in-app purchase"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-d1oxlq5h9kq8q5-cloudfront-net"
+order = 2920
+action = "allow"
+match = "subtree"
+value = "d1oxlq5h9kq8q5.cloudfront.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung app store icons; Perflyst comment: app icons in Samsung app store"
+category = "App store/icons"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-ns11-whois-co-kr"
+order = 2930
+action = "allow"
+match = "subtree"
+value = "ns11.whois.co.kr"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Perflyst comment: prevents Series 7 TVs from opening YouTube"
+category = "App/YouTube dependency"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Opaque host but documented upstream comment"
+
+[[rules]]
+id = "allow-www-samsungrm-net"
+order = 2940
+action = "allow"
+match = "subtree"
+value = "www.samsungrm.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung remote support portal"
+category = "Remote support"
+evidence = "project-documentation"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-tvpnlinupepgpeu-samsungcloud-tv"
+order = 2950
+action = "allow"
+match = "subtree"
+value = "tvpnlinupepgpeu.samsungcloud.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Newsstand/EPG endpoint for TV Plus (EPG/UI images)"
+category = "TV Plus EPG"
+evidence = "project-documentation"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-tvpnlinupepgpus-samsungcloud-tv"
+order = 2960
+action = "allow"
+match = "subtree"
+value = "tvpnlinupepgpus.samsungcloud.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Newsstand/EPG endpoint for TV Plus (EPG/UI images)"
+category = "TV Plus EPG"
+evidence = "project-documentation"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-account-samsung-com"
+order = 2970
+action = "allow"
+match = "subtree"
+value = "account.samsung.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung account auth/sync"
+category = "Account/auth"
+evidence = "project-documentation"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-samsungcloud-com"
+order = 2980
+action = "allow"
+match = "subtree"
+value = "samsungcloud.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Samsung"
+service = "Samsung cloud/account sync zone (apex + all subdomains)"
+category = "Account/cloud"
+evidence = "assumption"
+decision = "NARROW"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+notes = "Zone-wide exception is broader than documented; retain only required subdomains after evidence"
+
+[[rules]]
+id = "allow-upgrade-eu-hismarttv-com"
+order = 2990
+action = "allow"
+match = "subtree"
+value = "upgrade-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense EU update service"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+comments_before = '''
+
+! Hisense (VIDAA): updates, store, DRM, launcher, account, voice, messaging,
+! time sync, casting receiver'''
+
+[[rules]]
+id = "allow-ota-tv-vidaahub-com"
+order = 3000
+action = "allow"
+match = "subtree"
+value = "ota-tv.vidaahub.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense/VIDAA OTA"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-download-upgrade-hismarttv-com"
+order = 3010
+action = "allow"
+match = "subtree"
+value = "download-upgrade.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense update download"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-cdn-plugin-sync-upgrade-juui-hismarttv-com"
+order = 3020
+action = "allow"
+match = "subtree"
+value = "cdn-plugin-sync-upgrade-juui.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense JUUI plugin/upgrade CDN"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Conflicts with 3 major lists; verify Hisense update path"
+
+[[rules]]
+id = "allow-appstore-vidaa-vidaahub-com"
+order = 3030
+action = "allow"
+match = "subtree"
+value = "appstore-vidaa.vidaahub.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA app store"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-app-appstore-hismarttv-com"
+order = 3040
+action = "allow"
+match = "subtree"
+value = "app-appstore.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense app store"
+category = "App store/installs"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-hub-msg-vidaahub-com"
+order = 3050
+action = "allow"
+match = "subtree"
+value = "hub-msg.vidaahub.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA hub messaging"
+category = "Messaging"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-params-msg-eu-vidaahub-com"
+order = 3060
+action = "allow"
+match = "subtree"
+value = "params-msg-eu.vidaahub.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA messaging params (EU)"
+category = "Messaging"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-msg-eu-hismarttv-com"
+order = 3070
+action = "allow"
+match = "subtree"
+value = "msg-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense messaging (EU)"
+category = "Messaging"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-auth-phone-eu-hismarttv-com"
+order = 3080
+action = "allow"
+match = "subtree"
+value = "auth-phone-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense account phone auth (EU); conflicts with AdGuard DNS wildcard ||auth-*.hismarttv.com^"
+category = "Account/auth"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Verify account login path; conflicts with AdGuard DNS wildcard"
+
+[[rules]]
+id = "allow-auth-account-hismarttv-com"
+order = 3090
+action = "allow"
+match = "subtree"
+value = "auth-account.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense account auth; conflicts with AdGuard DNS wildcard ||auth-*.hismarttv.com^"
+category = "Account/auth"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Verify account login path; conflicts with AdGuard DNS wildcard"
+
+[[rules]]
+id = "allow-vod-strm-vidaahub-com"
+order = 3100
+action = "allow"
+match = "subtree"
+value = "vod-strm.vidaahub.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA VOD stream"
+category = "Playback/streaming"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-drm-hismarttv-com"
+order = 3110
+action = "allow"
+match = "subtree"
+value = "drm.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense DRM licence endpoint; NXDOMAIN observed 2026-12-31"
+category = "DRM"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+notes = "Critical DRM guardrail; re-check liveness"
+
+[[rules]]
+id = "allow-voiceservice-eu-hismarttv-com"
+order = 3120
+action = "allow"
+match = "subtree"
+value = "voiceservice-eu.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense voice service (EU)"
+category = "Voice"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-home-launcher-hismarttv-com"
+order = 3130
+action = "allow"
+match = "subtree"
+value = "home-launcher.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense home launcher"
+category = "Launcher"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-synctime-hismarttv-com"
+order = 3140
+action = "allow"
+match = "subtree"
+value = "synctime.hismarttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "Hisense time sync"
+category = "Time sync"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-my-vidaa-com"
+order = 3150
+action = "allow"
+match = "subtree"
+value = "my.vidaa.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA account portal (apex + subdomains)"
+category = "Account/portal"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-castreceiver-vidaatv-net"
+order = 3160
+action = "allow"
+match = "subtree"
+value = "castreceiver.vidaatv.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Hisense"
+service = "VIDAA casting receiver; NXDOMAIN observed 2026-12-31"
+category = "Casting"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+notes = "Guardrail; re-check liveness"
+
+[[rules]]
+id = "allow-api-vizio-com"
+order = 3170
+action = "allow"
+match = "subtree"
+value = "api.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "SmartCast API"
+category = "SmartCast service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+comments_before = '''
+
+! Vizio: SmartCast API/CDN/registration/config, OS update, NTP (hardcoded in
+! firmware — blocking causes clock drift then TLS failures), playback, EPG,
+! catalog, voice search, identity'''
+
+[[rules]]
+id = "allow-images-vizio-com"
+order = 3180
+action = "allow"
+match = "subtree"
+value = "images.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "SmartCast images/CDN"
+category = "SmartCast service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-announcements-vizio-com"
+order = 3190
+action = "allow"
+match = "subtree"
+value = "announcements.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "SmartCast announcements"
+category = "SmartCast service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-vizio-pool-ntp-org"
+order = 3200
+action = "allow"
+match = "subtree"
+value = "vizio.pool.ntp.org"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Time sync (NTP)"
+category = "SmartCast service"
+evidence = "project-documentation"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-scfs-vizio-com"
+order = 3210
+action = "allow"
+match = "subtree"
+value = "scfs.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Config/service"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-osu-vudip-vizio-com"
+order = 3220
+action = "allow"
+match = "subtree"
+value = "osu.vudip.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "OS update"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-prod-device-registration-external-plat-vizio-com"
+order = 3230
+action = "allow"
+match = "subtree"
+value = "prod.device-registration.external.plat.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Registration"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-prod-redwolf-external-plat-vizio-com"
+order = 3240
+action = "allow"
+match = "subtree"
+value = "prod.redwolf.external.plat.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Registration/identity"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-prod-cs-vizio-com"
+order = 3250
+action = "allow"
+match = "subtree"
+value = "prod.cs.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Config service"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-platform-vizio-com"
+order = 3260
+action = "allow"
+match = "subtree"
+value = "platform.vizio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "SmartCast platform API"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api-smartcasttv-com"
+order = 3270
+action = "allow"
+match = "subtree"
+value = "api.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "SmartCast API"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-user-authorization-prod-smartcasttv-com"
+order = 3280
+action = "allow"
+match = "subtree"
+value = "user-authorization-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Account/auth"
+category = "Account/auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-video-api-prod-smartcasttv-com"
+order = 3290
+action = "allow"
+match = "subtree"
+value = "video-api-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Playback"
+category = "DRM/Playback"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-watchfreeplus-epg-prod-smartcasttv-com"
+order = 3300
+action = "allow"
+match = "subtree"
+value = "watchfreeplus-epg-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "EPG"
+category = "Playback/EPG"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-voice-search-prod-smartcasttv-com"
+order = 3310
+action = "allow"
+match = "subtree"
+value = "voice-search-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Voice"
+category = "Voice"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-catalog-prod-smartcasttv-com"
+order = 3320
+action = "allow"
+match = "subtree"
+value = "catalog-prod.smartcasttv.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Vizio"
+service = "Catalog"
+category = "SmartCast service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api-roku-com"
+order = 3330
+action = "allow"
+match = "subtree"
+value = "api.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Device/cloud API"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+comments_before = '''
+
+! Roku: device/cloud API, clock, artwork, channel store, Roku Pay, OS updates,
+! boot config, EPG/navigation, DRM/playback, voice engine, mobile pairing.
+! NOTE: never add an apex `@@||roku.com^` exception — it would unblock the
+! telemetry/ad subtrees blocked above.'''
+
+[[rules]]
+id = "allow-api-rokutime-com"
+order = 3340
+action = "allow"
+match = "subtree"
+value = "api.rokutime.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Time sync"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-image-roku-com"
+order = 3350
+action = "allow"
+match = "subtree"
+value = "image.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Artwork/images"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-therokuchannel-roku-com"
+order = 3360
+action = "allow"
+match = "subtree"
+value = "therokuchannel.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "The Roku Channel"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api-rpay-roku-com"
+order = 3370
+action = "allow"
+match = "subtree"
+value = "api.rpay.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Roku Pay"
+category = "Account/auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-rpm-billing-roku-com"
+order = 3380
+action = "allow"
+match = "subtree"
+value = "rpm.billing.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Billing"
+category = "Account/auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-tvupdate-roku-com"
+order = 3390
+action = "allow"
+match = "subtree"
+value = "tvupdate.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "OS updates"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-channels-roku-com"
+order = 3400
+action = "allow"
+match = "subtree"
+value = "channels.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Channel store"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-configsvc-cs-roku-com"
+order = 3410
+action = "allow"
+match = "subtree"
+value = "configsvc.cs.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Boot config"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-themes-service-sr-roku-com"
+order = 3420
+action = "allow"
+match = "subtree"
+value = "themes-service.sr.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Themes/UI"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api2-sr-roku-com"
+order = 3430
+action = "allow"
+match = "subtree"
+value = "api2.sr.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "API"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-navigation-sr-roku-com"
+order = 3440
+action = "allow"
+match = "subtree"
+value = "navigation.sr.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Navigation"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-epgreg-sr-roku-com"
+order = 3450
+action = "allow"
+match = "subtree"
+value = "epgreg.sr.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "EPG registry"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-tis-cti-roku-com"
+order = 3460
+action = "allow"
+match = "subtree"
+value = "tis.cti.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Device/voice engine"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-prod-mobile-roku-com"
+order = 3470
+action = "allow"
+match = "subtree"
+value = "prod.mobile.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Mobile pairing"
+category = "Roku service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-playback-detail-sr-roku-com"
+order = 3480
+action = "allow"
+match = "subtree"
+value = "playback-detail.sr.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "DRM/playback detail"
+category = "DRM/Playback"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-voice-public-cti-roku-com"
+order = 3490
+action = "allow"
+match = "subtree"
+value = "voice-public.cti.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Voice"
+category = "Voice"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-my-roku-com"
+order = 3500
+action = "allow"
+match = "subtree"
+value = "my.roku.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Roku"
+service = "Account"
+category = "Account/auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-fireoscaptiveportal-com"
+order = 3510
+action = "allow"
+match = "subtree"
+value = "fireoscaptiveportal.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Boot/connectivity"
+category = "Boot/connectivity"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+comments_before = '''
+
+! Fire TV: connectivity checks, Appstore (discovery/search/install/licences),
+! Alexa, registration, Prime Video, OTA updates, NTP, app-launch rows'''
+
+[[rules]]
+id = "allow-firetvcaptiveportal-com"
+order = 3520
+action = "allow"
+match = "subtree"
+value = "firetvcaptiveportal.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Boot/connectivity"
+category = "Boot/connectivity"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-dp-discovery-na-ext-amazon-com"
+order = 3530
+action = "allow"
+match = "subtree"
+value = "dp-discovery-na-ext.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store discovery"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-dcape-na-amazon-com"
+order = 3540
+action = "allow"
+match = "subtree"
+value = "dcape-na.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store / device service"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-arcus-uswest-amazon-com"
+order = 3550
+action = "allow"
+match = "subtree"
+value = "arcus-uswest.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Registration/service"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api-amazonalexa-com"
+order = 3560
+action = "allow"
+match = "subtree"
+value = "api.amazonalexa.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Alexa"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-avs-alexa-18-na-amazon-com"
+order = 3570
+action = "allow"
+match = "subtree"
+value = "avs-alexa-18-na.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Alexa voice"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-ftvr-na-amazon-com"
+order = 3580
+action = "allow"
+match = "subtree"
+value = "ftvr-na.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Fire TV registration"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-msh-amazon-com"
+order = 3590
+action = "allow"
+match = "subtree"
+value = "msh.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store/install"
+category = "App store/installs"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-mas-ext-amazon-com"
+order = 3600
+action = "allow"
+match = "subtree"
+value = "mas-ext.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store/install"
+category = "App store/installs"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-mas-ssr-amazon-com"
+order = 3610
+action = "allow"
+match = "subtree"
+value = "mas-ssr.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store/install"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-fls-na-amazon-com"
+order = 3620
+action = "allow"
+match = "subtree"
+value = "fls-na.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Unknown Fire TV service; conflicts with Perflyst/HaGeZi Pro/HaGeZi Amazon"
+category = "Unknown/registration"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Upstream blocks exact + wildcard; verify whether auth/registration requires it"
+
+[[rules]]
+id = "allow-softwareupdates-amazon-com"
+order = 3630
+action = "allow"
+match = "subtree"
+value = "softwareupdates.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "OS updates"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-amzdigital-a-akamaihd-net"
+order = 3640
+action = "allow"
+match = "subtree"
+value = "amzdigital-a.akamaihd.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App/digital downloads"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-atv-ps-amazon-com"
+order = 3650
+action = "allow"
+match = "subtree"
+value = "atv-ps.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Prime Video"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-api-amazonvideo-com"
+order = 3660
+action = "allow"
+match = "subtree"
+value = "api.amazonvideo.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Prime Video API"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-appstore-amazon-com"
+order = 3670
+action = "allow"
+match = "subtree"
+value = "appstore.amazon.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App store"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-ftv-smtv-ntp-fireos-com"
+order = 3680
+action = "allow"
+match = "subtree"
+value = "ftv-smtv.ntp-fireos.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "Time sync (NTP)"
+category = "Fire TV service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-amazonadsi-a-akamaihd-net"
+order = 3690
+action = "allow"
+match = "subtree"
+value = "amazonadsi-a.akamaihd.net"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Amazon Fire TV"
+service = "App installation/updates (Perflyst comment)"
+category = "App store/installs"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Opaque ad-looking CDN name but documented"
+
+[[rules]]
+id = "allow-deviceportal-nettvservices-com"
+order = 3700
+action = "allow"
+match = "subtree"
+value = "deviceportal.nettvservices.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Philips"
+service = "Device auth/apps"
+category = "Philips service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+comments_before = '''
+
+! Philips: device auth, EPG, Titan OS app/API backends, Hue bridge interface'''
+
+[[rules]]
+id = "allow-epg-corio-com"
+order = 3710
+action = "allow"
+match = "subtree"
+value = "epg.corio.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Philips"
+service = "EPG"
+category = "Philips service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-api-titanos-tv"
+order = 3720
+action = "allow"
+match = "subtree"
+value = "api.titanos.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Philips"
+service = "Titan OS API"
+category = "Philips service"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-www-ecdinterface-philips-com"
+order = 3730
+action = "allow"
+match = "subtree"
+value = "www.ecdinterface.philips.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Philips"
+service = "Hue bridge interface"
+category = "Philips service"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+
+[[rules]]
+id = "allow-market-xiaomi-com"
+order = 3740
+action = "allow"
+match = "subtree"
+value = "market.xiaomi.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi Market app store; wildcard exception shadows 45 upstream rules across 8 official lists (59 rows wider scope) covering 14 subdomains, including ad/tracking names (wtradv, xadx, a.market)"
+category = "App store/installs"
+evidence = "assumption"
+decision = "NARROW"
+regression_risk = "unknown"
+exception_class = "cross_list_shadow"
+notes = "URGENT: wildcard exception unblocks upstream-blocked market.xiaomi.com subdomains (a., wtradv., xadx.file., video., etc.); narrow to exact or verified store hosts and test downloads"
+comments_before = '''
+
+! Xiaomi: app store, OTA, account, EPG, video CDN, Mi Home/remote, auth'''
+
+[[rules]]
+id = "allow-ota-ptqy-gitv-tv"
+order = 3750
+action = "allow"
+match = "subtree"
+value = "ota.ptqy.gitv.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi/GITV OTA; conflicts with HaGeZi Normal/Pro/Xiaomi"
+category = "Updates/OTA"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Conflict; verify Xiaomi update path"
+
+[[rules]]
+id = "allow-account-xiaomi-com"
+order = 3760
+action = "allow"
+match = "subtree"
+value = "account.xiaomi.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi account auth"
+category = "Account/auth"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-tvepg-pandora-xiaomi-com"
+order = 3770
+action = "allow"
+match = "subtree"
+value = "tvepg.pandora.xiaomi.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi TV EPG; conflicts with HaGeZi Normal/Pro/Xiaomi"
+category = "EPG"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Conflict; verify EPG dependency"
+
+[[rules]]
+id = "allow-video-kts-g-mi-com"
+order = 3780
+action = "allow"
+match = "subtree"
+value = "video.kts.g.mi.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi video CDN; conflicts with HaGeZi Normal/Pro/Xiaomi"
+category = "Playback/CDN"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Conflict; verify playback dependency"
+
+[[rules]]
+id = "allow-api-io-mi-com"
+order = 3790
+action = "allow"
+match = "subtree"
+value = "api.io.mi.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi Mi Home / remote API (wide subdomain tree)"
+category = "Mi Home/remote API"
+evidence = "assumption"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "cross_list_preventive"
+
+[[rules]]
+id = "allow-authbe-sec-intl-miui-com"
+order = 3800
+action = "allow"
+match = "subtree"
+value = "authbe.sec.intl.miui.com"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Xiaomi"
+service = "Xiaomi auth backend; conflicts with AdGuard DNS + HaGeZi Normal/Pro/Xiaomi"
+category = "Account/auth"
+evidence = "assumption"
+decision = "NEEDS EVIDENCE"
+regression_risk = "unknown"
+exception_class = "cross_list_observed"
+notes = "Conflict; verify login dependency"
+
+[[rules]]
+id = "allow-mhc-ajax-eu-myhomescreen-tv"
+order = 3810
+action = "allow"
+match = "subtree"
+value = "mhc-ajax-eu.myhomescreen.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Panasonic"
+service = "Panasonic app-start/connection check (app-start/connectivity); exceptions exist in Perflyst filter_7 with comment"
+category = "Boot/connectivity"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "own_block_punch"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Project block rule ||myhomescreen.tv^ relies on these $important exceptions"
+comments_before = '''
+
+! Panasonic: app-start hosts ("No internet connection" otherwise)'''
+
+[[rules]]
+id = "allow-mhc-ajax-eu-s2-myhomescreen-tv"
+order = 3820
+action = "allow"
+match = "subtree"
+value = "mhc-ajax-eu-s2.myhomescreen.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Panasonic"
+service = "Panasonic app-start/connection check (app-start/connectivity); exceptions exist in Perflyst filter_7 with comment"
+category = "Boot/connectivity"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "own_block_punch"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Project block rule ||myhomescreen.tv^ relies on these $important exceptions"
+
+[[rules]]
+id = "allow-mhc-xpana-eu-myhomescreen-tv"
+order = 3830
+action = "allow"
+match = "subtree"
+value = "mhc-xpana-eu.myhomescreen.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Panasonic"
+service = "Panasonic app-start/connection check (app-start/connectivity); exceptions exist in Perflyst filter_7 with comment"
+category = "Boot/connectivity"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "own_block_punch"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Project block rule ||myhomescreen.tv^ relies on these $important exceptions"
+
+[[rules]]
+id = "allow-mhc-xpana-eu-s2-myhomescreen-tv"
+order = 3840
+action = "allow"
+match = "subtree"
+value = "mhc-xpana-eu-s2.myhomescreen.tv"
+tiers = ["standard", "strict"]
+important = true
+vendor = "Panasonic"
+service = "Panasonic app-start/connection check (app-start/connectivity); exceptions exist in Perflyst filter_7 with comment"
+category = "Boot/connectivity"
+evidence = "community-reported"
+decision = "KEEP"
+regression_risk = "unknown"
+exception_class = "own_block_punch"
+evidence_refs = ["audit:2026-12-31/exception-matrix.csv"]
+notes = "Project block rule ||myhomescreen.tv^ relies on these $important exceptions"
+
+[[rules]]
+id = "block-lgtviot-com"
+order = 3850
+action = "block"
+match = "subtree"
+value = "lgtviot.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! ================= OPTIONAL / HIGHER-TRADEOFF =================
+! Uncomment only if you accept the listed consequence.
+! (all verified as NOT needed for updates)
+
+! TV IoT / ThinQ integration (phone app, push) — skipping loses ThinQ features'''
+strict_comments_before = '''
+
+! ============ OPTIONAL ROWS — ENABLED IN THIS TIER ============
+! These rows are ACTIVE here. Features may degrade or break.
+! (all still verified as NOT needed for updates)
+
+! TV IoT / ThinQ integration (phone app, push) — skipping loses ThinQ features'''
+
+[[rules]]
+id = "block-lgthinq-com"
+order = 3860
+action = "block"
+match = "subtree"
+value = "lgthinq.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-nextlgsdp-com"
+order = 3870
+action = "block"
+match = "subtree"
+value = "nextlgsdp.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Newer-gen telemetry; on some models the Content Store needs the
+! country-prefixed hosts under it (rdx2.* is already blocked above)'''
+
+[[rules]]
+id = "block-ngfts-lge-com"
+order = 3880
+action = "block"
+match = "subtree"
+value = "ngfts.lge.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Content Store thumbnails/screenshots + home tiles — blocking kills store images'''
+
+[[rules]]
+id = "block-lgsmartplatform-com"
+order = 3890
+action = "block"
+match = "subtree"
+value = "lgsmartplatform.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Cross-app platform telemetry (us.emp.lgsmartplatform.com)'''
+
+[[rules]]
+id = "block-lgtvlink-com"
+order = 3900
+action = "block"
+match = "subtree"
+value = "lgtvlink.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Mobile-app pairing / device linking'''
+
+[[rules]]
+id = "block-lgads-tv"
+order = 3910
+action = "block"
+match = "subtree"
+value = "lgads.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "LG"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! LG Ad Solutions (corporate; not observed on EU TVs)'''
+
+[[rules]]
+id = "block-mediaservices-cdn-apple-com"
+order = 3920
+action = "block"
+match = "exact"
+value = "mediaservices.cdn-apple.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Apple"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Could affect Apple services on the TV (listed by samsapti as non-breaking)'''
+
+[[rules]]
+id = "block-ack-me-sony-com"
+order = 3930
+action = "block"
+match = "subtree"
+value = "ack.me.sony.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Sony notification ACK tracking — role vs TV update notices unverified'''
+
+[[rules]]
+id = "block-applicast-ga-sony-net"
+order = 3940
+action = "block"
+match = "subtree"
+value = "applicast.ga.sony.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Legacy appliCast widget platform — CNAMEs into update.me.sony.com
+! (update-adjacent; keep out unless you own a pre-2015 Bravia)'''
+
+[[rules]]
+id = "block-ssm1-internet-sony-tv"
+order = 3950
+action = "block"
+match = "subtree"
+value = "ssm1.internet.sony.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Base service channel of older Bravia (may be required for app connectivity
+! on some models; the device-hashed ad subdomains are blocked above instead)'''
+
+[[rules]]
+id = "block-ssm2-internet-sony-tv"
+order = 3960
+action = "block"
+match = "subtree"
+value = "ssm2.internet.sony.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ssm3-internet-sony-tv"
+order = 3970
+action = "block"
+match = "subtree"
+value = "ssm3.internet.sony.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Sony"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-fkp-samsungcloudsolution-com"
+order = 3980
+action = "block"
+match = "subtree"
+value = "fkp.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Samsung optional rows (each carries a real tradeoff) ---
+
+! Boot-time encrypted payload (app/legal blob) after the connectivity check;
+! oisd deliberately whitelists it, blocking observed harmless on modern sets'''
+
+[[rules]]
+id = "block-fkp-samsungcloudsolution-net"
+order = 3990
+action = "block"
+match = "subtree"
+value = "fkp.samsungcloudsolution.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-oempprd-samsungcloudsolution-com"
+order = 4000
+action = "block"
+match = "subtree"
+value = "oempprd.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! EMP app/plugin framework index + downloads (XT9 keyboard, gamepad, browser
+! component updates — NOT the app store). Perflyst issue #82 listed oempprd
+! among hosts whose blocking coincided with YouTube/Prime launch failures:
+! if apps misbehave after uncommenting, whitelist oempprd first.'''
+
+[[rules]]
+id = "block-oempprd-samsungcloudsolution-net"
+order = 4010
+action = "block"
+match = "subtree"
+value = "oempprd.samsungcloudsolution.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-empdownprd-samsungcloudsolution-com"
+order = 4020
+action = "block"
+match = "subtree"
+value = "empdownprd.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-notice-samsungcloudsolution-com"
+order = 4030
+action = "block"
+match = "subtree"
+value = "notice.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Notice / policy push + CDN (only suppresses notice banners)'''
+
+[[rules]]
+id = "block-noticecdn-samsungcloudsolution-com"
+order = 4040
+action = "block"
+match = "subtree"
+value = "noticecdn.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-noticefile-samsungcloudsolution-com"
+order = 4050
+action = "block"
+match = "subtree"
+value = "noticefile.samsungcloudsolution.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-openapi-samsung-com"
+order = 4060
+action = "block"
+match = "subtree"
+value = "openapi.samsung.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Service API gateway — contested: some Samsung-account flows use it'''
+
+[[rules]]
+id = "block-samsung-demdex-net"
+order = 4070
+action = "block"
+match = "subtree"
+value = "samsung.demdex.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Adobe Audience Manager segments (shared with Galaxy phones / samsung.com)'''
+
+[[rules]]
+id = "block-gld-samsungosp-com"
+order = 4080
+action = "block"
+match = "subtree"
+value = "gld.samsungosp.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Push gateway + SmartThings/IoT-cloud metadata (shared with phones/appliances)'''
+
+[[rules]]
+id = "block-gld-push-samsungosp-com"
+order = 4090
+action = "block"
+match = "subtree"
+value = "gld.push.samsungosp.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-uimetadata-samsungiotcloud-com"
+order = 4100
+action = "block"
+match = "subtree"
+value = "uimetadata.samsungiotcloud.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-invitation-samsungiotcloud-com"
+order = 4110
+action = "block"
+match = "subtree"
+value = "invitation.samsungiotcloud.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-az43064-vo-msecnd-net"
+order = 4120
+action = "block"
+match = "subtree"
+value = "az43064.vo.msecnd.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Legacy ad/telemetry hosts (many now NXDOMAIN; keep only for old sets)'''
+
+[[rules]]
+id = "block-i-stream-pl"
+order = 4130
+action = "block"
+match = "subtree"
+value = "i-stream.pl"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-aimitv-com"
+order = 4140
+action = "block"
+match = "subtree"
+value = "ads.aimitv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-data-arqiva-tv"
+order = 4150
+action = "block"
+match = "subtree"
+value = "data.arqiva.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-cloud-arqiva-tv"
+order = 4160
+action = "block"
+match = "subtree"
+value = "cloud.arqiva.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-bigdata-ssp-samsung-com"
+order = 4170
+action = "block"
+match = "subtree"
+value = "bigdata.ssp.samsung.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-syncplusconfig-s3-amazonaws-com"
+order = 4180
+action = "block"
+match = "subtree"
+value = "syncplusconfig.s3.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-vd-emp-prd-s3-amazonaws-com"
+order = 4190
+action = "block"
+match = "subtree"
+value = "vd.emp.prd.s3.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-vd-contents-prod-eu-s3-amazonaws-com"
+order = 4200
+action = "block"
+match = "subtree"
+value = "vd.contents.prod.eu.s3.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-coordinator-production-28516768-us-east-1-elb-amazonaws-com"
+order = 4210
+action = "block"
+match = "exact"
+value = "coordinator-production-28516768.us-east-1.elb.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d179kwmlpc4o47-cloudfront-net"
+order = 4220
+action = "block"
+match = "subtree"
+value = "d179kwmlpc4o47.cloudfront.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d1jwpcr0q4pcq0-cloudfront-net"
+order = 4230
+action = "block"
+match = "subtree"
+value = "d1jwpcr0q4pcq0.cloudfront.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d2tnx644ijgq6i-cloudfront-net"
+order = 4240
+action = "block"
+match = "subtree"
+value = "d2tnx644ijgq6i.cloudfront.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d3mjsomixevyw7-cloudfront-net"
+order = 4250
+action = "block"
+match = "subtree"
+value = "d3mjsomixevyw7.cloudfront.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-d37ju0xanoz6gh-cloudfront-net"
+order = 4260
+action = "block"
+match = "subtree"
+value = "d37ju0xanoz6gh.cloudfront.net"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ads-samsungapps-com"
+order = 4270
+action = "block"
+match = "subtree"
+value = "ads.samsungapps.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Samsung"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Ads inside the Samsung Apps store front-end (store itself must resolve)'''
+
+[[rules]]
+id = "block-sdkconfig-xiaomi-com"
+order = 4280
+action = "block"
+match = "subtree"
+value = "sdkconfig.xiaomi.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Xiaomi optional rows ---
+! Ad-SDK base config endpoints shared by the PatchWall/app stack (the
+! ad-specific sdkconfig.ad.* hosts are already in the default tier)'''
+
+[[rules]]
+id = "block-sdkconfig-eu-xiaomi-com"
+order = 4290
+action = "block"
+match = "subtree"
+value = "sdkconfig.eu.xiaomi.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sdkconfig-india-xiaomi-com"
+order = 4300
+action = "block"
+match = "subtree"
+value = "sdkconfig.india.xiaomi.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sdkconfig-intl-xiaomi-com"
+order = 4310
+action = "block"
+match = "subtree"
+value = "sdkconfig.intl.xiaomi.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-sdkconfig-rus-xiaomi-com"
+order = 4320
+action = "block"
+match = "subtree"
+value = "sdkconfig.rus.xiaomi.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-newsfeed-intl-miui-com"
+order = 4330
+action = "block"
+match = "subtree"
+value = "api.newsfeed.intl.miui.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Xiaomi"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Mi News feed API (hagezi-pro 2026-12-29; may break Mi News — strict tier only)'''
+
+[[rules]]
+id = "block-ads-na-prod-channels-firetv-amazon-dev"
+order = 4340
+action = "block"
+match = "subtree"
+value = "ads.na.prod.channels.firetv.amazon.dev"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Fire TV optional rows ---
+! Fire TV Channels ad delivery — FAST channels may lose their ad-supported
+! catalogue when blocked; device telemetry stays in the default tier'''
+
+[[rules]]
+id = "block-ads-eu-prod-channels-firetv-amazon-dev"
+order = 4350
+action = "block"
+match = "subtree"
+value = "ads.eu.prod.channels.firetv.amazon.dev"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-log-himarket-hismarttv-com"
+order = 4360
+action = "block"
+match = "subtree"
+value = "log.himarket.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Hisense optional rows ---
+
+! HiMarket app log — hagezi-pro added it, then removed it within hours (2026-12-29); observe'''
+
+[[rules]]
+id = "block-ssai-aniview-com"
+order = 4370
+action = "block"
+match = "subtree"
+value = "ssai.aniview.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Server-side ad insertion + CTV ad delivery: blocking can stall playback on
+! some FAST channels (observe first)'''
+
+[[rules]]
+id = "block-ads-spotx-tv"
+order = 4380
+action = "block"
+match = "subtree"
+value = "ads.spotx.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-base-ai-vidaahub-com"
+order = 4390
+action = "block"
+match = "subtree"
+value = "base-ai.vidaahub.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Low-confidence VIDAA hosts (purpose inferred from naming/CT only)'''
+
+[[rules]]
+id = "block-detail-ui-eu-vidaahub-com"
+order = 4400
+action = "block"
+match = "subtree"
+value = "detail-ui-eu.vidaahub.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-device-ecom-vidaahub-com"
+order = 4410
+action = "block"
+match = "subtree"
+value = "device-ecom.vidaahub.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-bo-ads-privacy-vidaahub-com"
+order = 4420
+action = "block"
+match = "subtree"
+value = "bo.ads-privacy.vidaahub.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-detect-hismarttv-com"
+order = 4430
+action = "block"
+match = "subtree"
+value = "detect.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-cudetect-hismarttv-com"
+order = 4440
+action = "block"
+match = "subtree"
+value = "cudetect.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-imp-cmp-hismarttv-com"
+order = 4450
+action = "block"
+match = "subtree"
+value = "imp-cmp.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mz-impr-hismarttv-com"
+order = 4460
+action = "block"
+match = "subtree"
+value = "mz-impr.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-carousel-channel-hismarttv-com"
+order = 4470
+action = "block"
+match = "subtree"
+value = "carousel-channel.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-recmd-cmp-hismarttv-com"
+order = 4480
+action = "block"
+match = "subtree"
+value = "recmd-cmp.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-recmd-thirdcmp-hismarttv-com"
+order = 4490
+action = "block"
+match = "subtree"
+value = "recmd-thirdcmp.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-shop-launcher-hismarttv-com"
+order = 4500
+action = "block"
+match = "subtree"
+value = "shop-launcher.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-picture-shoppingguider-hismarttv-com"
+order = 4510
+action = "block"
+match = "subtree"
+value = "picture-shoppingguider.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-api-shoppingguider-dcdn-hismarttv-com"
+order = 4520
+action = "block"
+match = "subtree"
+value = "api-shoppingguider-dcdn.hismarttv.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-events-viuing-io"
+order = 4530
+action = "block"
+match = "subtree"
+value = "events.viuing.io"
+tiers = ["strict"]
+standard_commented = true
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Unknown-risk TV/ACR candidates (strict tier only) ---
+! hagezi-pro 2026-12-29; attribution uncertain, excluded from the default tier
+! events.viuing.io — CTV/ACR candidate, attribution uncertain'''
+
+[[rules]]
+id = "block-wb-agora-hydra-crash-dumps-phoenix-s3-amazonaws-com"
+order = 4540
+action = "block"
+match = "subtree"
+value = "wb-agora-hydra-crash-dumps-phoenix.s3.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! Agora media-SDK crash-dump bucket (not TV-specific)'''
+
+[[rules]]
+id = "block-log-lscreenc-com"
+order = 4550
+action = "block"
+match = "subtree"
+value = "log.lscreenc.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "unknown"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+! logscreenc endpoint — attribution uncertain'''
+
+[[rules]]
+id = "block-analytics-shop-hisense-com"
+order = 4560
+action = "block"
+match = "subtree"
+value = "analytics.shop.hisense.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Hisense web properties (shop/marketing sites, not TV-side)'''
+
+[[rules]]
+id = "block-sgtm-hisense-com"
+order = 4570
+action = "block"
+match = "subtree"
+value = "sgtm.hisense.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-matomo-hisense-fr"
+order = 4580
+action = "block"
+match = "subtree"
+value = "matomo.hisense.fr"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-offres-hisense-fr"
+order = 4590
+action = "block"
+match = "subtree"
+value = "offres-hisense.fr"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Hisense"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-widget-api-inscape-tv"
+order = 4600
+action = "block"
+match = "subtree"
+value = "widget-api.inscape.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Vizio optional rows ---
+
+! Inscape-branded widget API (live, purpose undocumented) + corporate site'''
+
+[[rules]]
+id = "block-inscape-tv"
+order = 4610
+action = "block"
+match = "subtree"
+value = "inscape.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Vizio"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mads-amazon-adsystem-com"
+order = 4620
+action = "block"
+match = "subtree"
+value = "mads.amazon-adsystem.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Fire TV optional rows ---
+
+! Amazon ad system (shared web-wide infra — affects many non-TV things)'''
+
+[[rules]]
+id = "block-aax-eu-amazon-adsystem-com"
+order = 4630
+action = "block"
+match = "subtree"
+value = "aax-eu.amazon-adsystem.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-aax-ott-sdk-amazon-adsystem-amazon-com"
+order = 4640
+action = "block"
+match = "subtree"
+value = "aax-ott-sdk.amazon-adsystem.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-pinpoint-us-east-1-amazonaws-com"
+order = 4650
+action = "block"
+match = "subtree"
+value = "pinpoint.us-east-1.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-mads-eu-amazon-com"
+order = 4660
+action = "block"
+match = "subtree"
+value = "mads-eu.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-aviary-amazon-com"
+order = 4670
+action = "block"
+match = "subtree"
+value = "aviary.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! Community-reported, purpose undocumented'''
+
+[[rules]]
+id = "block-aviary-amazon-de"
+order = 4680
+action = "block"
+match = "subtree"
+value = "aviary.amazon.de"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-digprjsurvey-amazon-eu"
+order = 4690
+action = "block"
+match = "subtree"
+value = "digprjsurvey.amazon.eu"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-todo-ta-g7g-amazon-com"
+order = 4700
+action = "block"
+match = "subtree"
+value = "todo-ta-g7g.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-dp-rsm-prod-amazon-com"
+order = 4710
+action = "block"
+match = "subtree"
+value = "dp-rsm-prod.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-dp-gw-na-amazon-com"
+order = 4720
+action = "block"
+match = "subtree"
+value = "dp-gw-na.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-ktpx-amazon-com"
+order = 4730
+action = "block"
+match = "subtree"
+value = "ktpx.amazon.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-prod-amazoncrl-com"
+order = 4740
+action = "block"
+match = "subtree"
+value = "prod.amazoncrl.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-spectrum-s3-amazonaws-com"
+order = 4750
+action = "block"
+match = "subtree"
+value = "spectrum.s3.amazonaws.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-amazon-dev"
+order = 4760
+action = "block"
+match = "exact"
+value = "amazon.dev"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Amazon Fire TV"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+
+[[rules]]
+id = "block-zeasn-tv"
+order = 4770
+action = "block"
+match = "subtree"
+value = "zeasn.tv"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Philips"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Philips optional rows ---
+
+! ZEASN Smart TV services: broad/shared-infra OEM portal — blocking the apex is
+! likely to break app launching on Saphi/Net TV sets. Observe first, then block
+! only the specific ad subdomains you see resolving.'''
+
+[[rules]]
+id = "block-vcs-vdspf-com"
+order = 4780
+action = "block"
+match = "subtree"
+value = "vcs.vdspf.com"
+tiers = ["strict"]
+standard_commented = true
+vendor = "Panasonic"
+service = "unknown"
+category = "unknown"
+evidence = "unknown"
+decision = "KEEP"
+regression_risk = "unknown"
+comments_before = '''
+
+! --- Panasonic optional rows ---
+
+! Telemetry BUT also on the firmware-notification path: if blocked you are
+! notified of new firmware but may be unable to download/install it'''

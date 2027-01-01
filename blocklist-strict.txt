@@ -5,8 +5,8 @@
 ! For AdGuard Home (or any engine with full Adblock syntax; Pi-hole users:
 ! use the generated pihole/ variants — see README)
 !
-! GENERATED — do not edit by hand. Edit blocklist.txt, then run:
-!   python3 tools/build-strict.py
+! GENERATED — do not edit by hand. Edit data/rules.toml, then run:
+!   python3 tools/build.py
 !
 ! STRICT = the default list + every OPTIONAL row enabled + extra dead-HbbTV,
 ! measurement-zone, app-telemetry and generic-ad rules. Expect degraded
