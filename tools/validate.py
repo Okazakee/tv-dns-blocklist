@@ -23,6 +23,7 @@ Exit code 0 = OK, 1 = errors (printed with file:line).
 from __future__ import annotations
 
 import ipaddress
+import json
 import re
 import sys
 import tomllib
@@ -237,6 +238,96 @@ def counts_line(name: str, data: dict) -> str:
     )
 
 
+def check_exports(root: Path, default: dict, strict: dict) -> None:
+    """Validate conservative domains exports and the deterministic manifest."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import exports  # noqa: PLC0415
+    import build  # noqa: PLC0415
+
+    domain_paths = {
+        "domains/blocklist.txt": default["exceptions"],
+        "domains/blocklist-strict.txt": strict["exceptions"],
+    }
+    for rel, exceptions in domain_paths.items():
+        path = root / rel
+        if not path.exists():
+            err(path, None, "domains export missing")
+            continue
+        entries: list[str] = []
+        for ln, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if raw != raw.strip() or not raw:
+                err(path, ln, f"domains export must contain only bare hostnames: {raw!r}")
+                continue
+            if not DOMAIN_RE.fullmatch(raw) or raw != raw.lower():
+                err(path, ln, f"invalid or non-normalized domain export entry: {raw!r}")
+                continue
+            entries.append(raw)
+        if len(set(entries)) != len(entries):
+            err(path, None, "duplicate domains export entry")
+        for entry in entries:
+            for exc, _ in exceptions:
+                if exports.is_dns_equal_or_ancestor(entry, exc):
+                    err(path, None, f"domains export entry {entry!r} blocks exception host {exc!r}")
+        if not entries:
+            err(path, None, "domains export is empty")
+
+    manifest_path = root / "exports" / "manifest.json"
+    if not manifest_path.exists():
+        err(manifest_path, None, "export manifest missing")
+        return
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        err(manifest_path, None, f"manifest cannot be parsed: {exc}")
+        return
+    db_path = root / "data" / "rules.toml"
+    if db_path.exists():
+        source = manifest.get("source") or {}
+        if source.get("path") != "data/rules.toml":
+            err(manifest_path, None, "manifest source.path must be data/rules.toml")
+        if source.get("sha256") != exports.sha256_text(db_path.read_text(encoding="utf-8")):
+            err(manifest_path, None, "manifest source sha256 does not match data/rules.toml")
+    exports_list = manifest.get("exports")
+    if not isinstance(exports_list, list) or not exports_list:
+        err(manifest_path, None, "manifest exports list missing")
+        return
+    by_path = {entry.get("path"): entry for entry in exports_list if isinstance(entry, dict)}
+    for rel, tier in exports.DOMAIN_EXPORT_SPECS:
+        entry = by_path.get(rel)
+        if not isinstance(entry, dict):
+            err(manifest_path, None, f"manifest missing export entry for {rel}")
+            continue
+        if entry.get("tier") != tier or entry.get("consumer_semantics") != "subtree":
+            err(manifest_path, None, f"manifest metadata mismatch for {rel}")
+        artifact = root / rel
+        if artifact.exists():
+            content = artifact.read_text(encoding="utf-8")
+            if entry.get("sha256") != exports.sha256_text(content):
+                err(manifest_path, None, f"manifest sha256 mismatch for {rel}")
+            if entry.get("entry_count") != len(content.splitlines()):
+                err(manifest_path, None, f"manifest entry_count mismatch for {rel}")
+        accounting = entry.get("accounting") or {}
+        omissions = entry.get("omissions") or {}
+        blocks = omissions.get("block_rules") or []
+        exceptions = omissions.get("exceptions") or []
+        for omitted in blocks:
+            if omitted.get("reason") not in {
+                "requires_exception",
+                "regex_not_representable",
+                "exact_scope_not_representable",
+                "unsupported_match",
+            }:
+                err(manifest_path, None, f"manifest omission has unknown reason for {rel}: {omitted}")
+        if accounting.get("included_block_rules") != entry.get("entry_count"):
+            err(manifest_path, None, f"manifest accounting included count mismatch for {rel}")
+        if accounting.get("omitted_block_rules") != len(blocks):
+            err(manifest_path, None, f"manifest accounting omitted block count mismatch for {rel}")
+        if accounting.get("omitted_exception_rules") != len(exceptions):
+            err(manifest_path, None, f"manifest accounting omitted exception count mismatch for {rel}")
+        if accounting.get("balanced") is not True:
+            err(manifest_path, None, f"manifest accounting not balanced for {rel}")
+
+
 def check_database(root: Path) -> None:
     """Validate the canonical TOML database and its consistency with artifacts."""
     db_path = root / "data" / "rules.toml"
@@ -264,7 +355,9 @@ def check_database(root: Path) -> None:
         return
     for rel, content in expected.items():
         artifact = root / rel
-        if artifact.exists() and artifact.read_text(encoding="utf-8") != content:
+        if not artifact.exists():
+            err(artifact, None, f"artifact missing: {rel}")
+        elif artifact.read_text(encoding="utf-8") != content:
             err(artifact, None, f"artifact does not match data/rules.toml output for {rel}")
 
 
@@ -307,6 +400,7 @@ def run_validation(root: Path | None = None, quiet: bool = False) -> ValidationR
         check_strict(default, strict)
         check_pihole(default, strict)
         check_versions(DEFAULT.read_text())
+        check_exports(ROOT, default, strict)
         check_database(ROOT)
 
         # sanity ranges

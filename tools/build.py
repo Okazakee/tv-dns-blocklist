@@ -11,6 +11,7 @@ Usage:
 """
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import os
 import re
@@ -18,6 +19,8 @@ import sys
 import tempfile
 import tomllib
 from pathlib import Path
+
+import exports as exporters
 
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "rules.toml"
@@ -450,7 +453,7 @@ def render_pihole(db: dict) -> dict[str, str]:
     return out
 
 
-def render_all(db: dict) -> dict[str, str]:
+def render_all(db: dict, source_db_sha256: str | None = None) -> dict[str, str]:
     standard = render_adguard(db, "standard")
     strict = render_adguard(db, "strict")
     files = {
@@ -458,6 +461,10 @@ def render_all(db: dict) -> dict[str, str]:
         "blocklist-strict.txt": strict,
     }
     files.update(render_pihole(db))
+    files.update(exporters.render_domains_exports(db))
+    if source_db_sha256 is None:
+        source_db_sha256 = hashlib.sha256(DB_PATH.read_bytes()).hexdigest() if DB_PATH.exists() else ""
+    files["exports/manifest.json"] = exporters.render_manifest(db, files, source_db_sha256)
     return files
 
 
@@ -530,6 +537,7 @@ def replace_all(root: Path, files: dict[str, str]) -> None:
 def build(db_path: Path = DB_PATH, root: Path = ROOT, apply: bool = True) -> dict[str, str]:
     """Build all artifacts. Raises BuildError without touching files on failure."""
     try:
+        db_bytes = db_path.read_bytes()
         with db_path.open("rb") as fh:
             db = tomllib.load(fh)
     except (OSError, tomllib.TOMLDecodeError) as exc:
@@ -539,7 +547,7 @@ def build(db_path: Path = DB_PATH, root: Path = ROOT, apply: bool = True) -> dic
     if db_errors:
         raise BuildError("database validation failed:\n  - " + "\n  - ".join(db_errors))
 
-    files = render_all(db)
+    files = render_all(db, hashlib.sha256(db_bytes).hexdigest())
 
     # Validate the rendered tree in a staging directory before replacing files.
     with tempfile.TemporaryDirectory(prefix="tv-dns-build-") as tmp:

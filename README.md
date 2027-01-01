@@ -83,6 +83,21 @@ Pi-hole's regex denylist if you want that coverage.
 that implements the full semantics, such as AdGuard Home. Engines with partial
 Adblock support should use the generated `pihole/` files instead.
 
+### Conservative domains export
+
+`domains/blocklist.txt` and `domains/blocklist-strict.txt` contain plain
+hostnames for subtree-by-default consumers only: a plain entry must mean block
+the host and all subdomains. Do not use these files in hosts-file parsers,
+Pi-hole plain-domain lists, or AdGuard domains-only parsers, where plain
+entries are exact. Exact-scope rules, regex rules, and exception-dependent zones
+(such as `myhomescreen.tv`) are intentionally omitted. See
+[`docs/phase-02a-domains.md`](docs/phase-02a-domains.md) and
+[`docs/export-compatibility.md`](docs/export-compatibility.md). `exports/manifest.json`
+records counts, hashes and every omission with its reason.
+
+A hosts export is not published: only a few exact-scope rules exist, so a hosts
+file would not be a meaningful representation of this list.
+
 ## What it blocks
 
 - **Sony BRAVIA:** telemetry and config backends, Samba TV ACR, device-hashed
@@ -180,8 +195,14 @@ tv-dns-blocklist/
 │   ├── block.txt          # default tier, Pi-hole variant (generated)
 │   ├── block-strict.txt   # strict tier, Pi-hole variant (generated)
 │   └── allow.txt          # KEEP-WORKING hosts as allowlist (generated)
+├── domains/
+│   ├── blocklist.txt      # conservative subtree-only default export (generated)
+│   └── blocklist-strict.txt  # conservative subtree-only strict export (generated)
+├── exports/
+│   └── manifest.json      # deterministic hashes, counts and omissions (generated)
 ├── tools/
 │   ├── build.py           # deterministic generator; validates before writing
+│   ├── exports.py         # conservative export selection and manifest
 │   ├── import_legacy.py   # one-time baseline importer (not run by CI)
 │   └── validate.py        # validation, run in CI
 ├── tests/
@@ -189,10 +210,13 @@ tv-dns-blocklist/
 │   │   ├── baseline-e552a9b/       # immutable historical snapshot
 │   │   ├── baseline-ff57c5f/       # current-main acceptance snapshot
 │   │   └── exception-matrix-20261231.csv
-│   ├── integration/       # optional Docker engine equivalence checks
-│   └── test_phase01.py    # regression and equivalence tests
+│   ├── integration/       # optional engine and consumer conformance checks
+│   ├── test_phase01.py    # Phase 0/1 regression and equivalence tests
+│   └── test_phase02_exports.py  # Phase 2 export tests
 ├── docs/
-│   └── phase-01-migration.md
+│   ├── phase-01-migration.md
+│   ├── phase-02a-domains.md
+│   └── export-compatibility.md
 ├── .github/workflows/validate.yml
 ├── SOURCES.md             # sources and credits
 ├── CHANGELOG.md           # per-release changes and audit notes
