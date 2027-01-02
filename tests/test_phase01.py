@@ -313,6 +313,7 @@ class TestDatabaseSchemaAndDeterminism(unittest.TestCase):
                 "pihole/allow.txt",
                 "domains/blocklist.txt",
                 "domains/blocklist-strict.txt",
+                "pihole/regex.txt",
                 "exports/manifest.json",
             }
             <= set(files)

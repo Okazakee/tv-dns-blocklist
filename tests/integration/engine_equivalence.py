@@ -51,6 +51,57 @@ REGEX_PROBES = {
 }
 
 
+# Positive, negative and boundary probes for every converted Pi-hole POSIX ERE
+# pattern. These are verified against real FTL CLI and DNS queries.
+PIHOLE_REGEX_CASES = {
+    r"^ad[0-9a-f]{32}\.ssm[123]\.internet\.sony\.tv$": {
+        "positive": ["ad0123456789abcdef0123456789abcdef.ssm1.internet.sony.tv", "ad0123456789abcdef0123456789abcdef.ssm3.internet.sony.tv"],
+        "negative": ["adxyz0123456789abcdef0123456789abcdef.ssm1.internet.sony.tv", "ad0123456789abcdef0123456789abcdef.ssm4.internet.sony.tv"],
+        "boundary": ["ad0123456789abcdef0123456789abcdef.ssm1.internet.sony.tv.evilcheck.org", "xad0123456789abcdef0123456789abcdef.ssm1.internet.sony.tv"],
+    },
+    r"^[a-z0-9]{2,4}-ad-lgsmartad-com\.aws-prd\.net$": {
+        "positive": ["ab-ad-lgsmartad-com.aws-prd.net", "abcd-ad-lgsmartad-com.aws-prd.net"],
+        "negative": ["a-ad-lgsmartad-com.aws-prd.net", "abcde-ad-lgsmartad-com.aws-prd.net"],
+        "boundary": ["ab-ad-lgsmartad-com.aws-prd.net.evilcheck.org", "ab-ad-lgsmartad-com.aws-prd.netx"],
+    },
+    r"^[a-z0-9]{2,4}-info-lgsmartad-com\.aws-prd\.net$": {
+        "positive": ["ab-info-lgsmartad-com.aws-prd.net", "abcd-info-lgsmartad-com.aws-prd.net"],
+        "negative": ["a-info-lgsmartad-com.aws-prd.net", "abcde-info-lgsmartad-com.aws-prd.net"],
+        "boundary": ["ab-info-lgsmartad-com.aws-prd.net.evilcheck.org", "ab-info-lgsmartad-com.aws-prd.netx"],
+    },
+    r"^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\.aws-prd\.net$": {
+        "positive": ["ab-rdx2-lgtvsdp-com.aws-prd.net", "abcd-rdx2-lgtvsdp-com.aws-prd.net"],
+        "negative": ["a-rdx2-lgtvsdp-com.aws-prd.net", "abcde-rdx2-lgtvsdp-com.aws-prd.net"],
+        "boundary": ["ab-rdx2-lgtvsdp-com.aws-prd.net.evilcheck.org", "ab-rdx2-lgtvsdp-com.aws-prd.netx"],
+    },
+    r"^acr[0-9]+\.samsungcloudsolution\.com$": {
+        "positive": ["acr123.samsungcloudsolution.com", "acr0.samsungcloudsolution.com"],
+        "negative": ["acr.samsungcloudsolution.com", "acr123x.samsungcloudsolution.com"],
+        "boundary": ["acr123.samsungcloudsolution.com.evilcheck.org", "xacr123.samsungcloudsolution.com"],
+    },
+    r"^acr-[a-z0-9]{2,4}-prd\.samsungcloud\.tv$": {
+        "positive": ["acr-ab-prd.samsungcloud.tv", "acr-abcd-prd.samsungcloud.tv"],
+        "negative": ["acr-a-prd.samsungcloud.tv", "acr-abcde-prd.samsungcloud.tv"],
+        "boundary": ["acr-ab-prd.samsungcloud.tv.evilcheck.org", "xacr-ab-prd.samsungcloud.tv"],
+    },
+    r"^[a-z]pu\.samsungelectronics\.com$": {
+        "positive": ["apu.samsungelectronics.com", "zpu.samsungelectronics.com"],
+        "negative": ["1pu.samsungelectronics.com", "apu.samsungelectronics.com.example"],
+        "boundary": ["apu.samsungelectronics.com.evilcheck.org", "xapu.samsungelectronics.com"],
+    },
+    r"^(policy|ter|exc)-jrnl(-[a-z]{2})?\.vidaahub\.com$": {
+        "positive": ["policy-jrnl.vidaahub.com", "ter-jrnl-eu.vidaahub.com"],
+        "negative": ["foo-jrnl.vidaahub.com", "ter-jrnl-x.vidaahub.com"],
+        "boundary": ["ter-jrnl-eu.vidaahub.com.evilcheck.org", "xter-jrnl-eu.vidaahub.com"],
+    },
+    r"^(ams|ind|mos|sgp)-howl\.api\.intl\.miui\.com$": {
+        "positive": ["ams-howl.api.intl.miui.com", "sgp-howl.api.intl.miui.com"],
+        "negative": ["xyz-howl.api.intl.miui.com", "ams-howl.api.intl.miui.com.example"],
+        "boundary": ["ams-howl.api.intl.miui.com.evilcheck.org", "xams-howl.api.intl.miui.com"],
+    },
+}
+
+
 def die(msg: str) -> None:
     print(f"ERROR: {msg}", file=sys.stderr)
     raise SystemExit(1)
@@ -389,6 +440,7 @@ class PiHoleRunner:
         self.dns_port = free_port()
         self.http_port = free_port()
         self.raw: list[dict] = []
+        self.regex_evidence: dict = {}
 
     def docker_sql(self, query: str) -> str:
         return run(["docker", "exec", self.name, "pihole-FTL", "sqlite3", "/etc/pihole/gravity.db", query]).strip()
@@ -501,6 +553,98 @@ class PiHoleRunner:
         self.raw.append({"engine": "pihole", "tier": tier, "base_gravity": sorted(results["base"]["gravity"]), "gen_gravity": sorted(results["gen"]["gravity"]), "base_allow": sorted(results["base"]["allow"]), "gen_allow": sorted(results["gen"]["allow"]), "probes": results["base"]["probes"], "gen_probes": results["gen"]["probes"], "mismatches": mismatches, "bad_base": bad_base, "bad_gen": bad_gen})
         return ok
 
+    def run_regex_tests(self) -> bool:
+        if not self.serve:
+            raise RuntimeError("Pi-hole server not started")
+        patterns = [line for line in (self.root / "pihole" / "regex.txt").read_text().splitlines() if line]
+        if set(patterns) != set(PIHOLE_REGEX_CASES):
+            missing = sorted(set(PIHOLE_REGEX_CASES) - set(patterns))
+            extra = sorted(set(patterns) - set(PIHOLE_REGEX_CASES))
+            raise RuntimeError(f"regex test cases do not match pihole/regex.txt; missing={missing} extra={extra}")
+        # Reuse the generated strict block/allow state already loaded by the
+        # preceding run_tier() call; avoid another gravity rebuild.
+        gravity = set(self.docker_sql("SELECT domain FROM vw_gravity;").splitlines())
+        allow = set(self.docker_sql("SELECT domain FROM vw_antigravity;").splitlines())
+        # Load generated regex denylist into the real Pi-hole database.
+        self.docker_sql("DELETE FROM domainlist WHERE comment LIKE 'tvbl-regex%';")
+        for pattern in patterns:
+            value = pattern.replace("'", "''")
+            self.docker_sql(f"INSERT INTO domainlist(type,domain,enabled,comment) VALUES(3,'{value}',1,'tvbl-regex');")
+        run(["docker", "restart", self.name])
+        self.wait_healthy()
+        self.wait_dns()
+        case_results = []
+        ok = True
+        for pattern in patterns:
+            cases = PIHOLE_REGEX_CASES[pattern]
+            entry = {"pattern": pattern, "positive": [], "negative": [], "boundary": []}
+            for category, expected_block in (("positive", True), ("negative", False), ("boundary", False)):
+                for query in cases[category]:
+                    if query in gravity or query in allow:
+                        raise RuntimeError(f"regex probe {query!r} collides with block/allow lists")
+                    cli = subprocess.run(
+                        ["docker", "exec", self.name, "pihole-FTL", "-q", "regex-test", query, pattern],
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    cli_match = cli.returncode == 0
+                    status, _ = dns_query(query, self.dns_port)
+                    dns_blocked = status == "blocked"
+                    dns_allowed = status == "allowed"
+                    expected_ok = (cli_match == expected_block) and ((dns_blocked == expected_block) and (dns_allowed != expected_block))
+                    ok &= expected_ok
+                    entry[category].append(
+                        {
+                            "query": query,
+                            "ftl_cli_rc": cli.returncode,
+                            "ftl_cli_match": cli_match,
+                            "dns_status": status,
+                            "expected_block": expected_block,
+                            "ok": expected_ok,
+                        }
+                    )
+            case_results.append(entry)
+
+        # Actual interaction with every existing allowlist entry.
+        allow_results = []
+        for host in sorted(allow):
+            if host in gravity:
+                continue
+            status, _ = dns_query(host, self.dns_port)
+            allowed = status == "allowed"
+            ok &= allowed
+            allow_results.append({"host": host, "dns_status": status, "ok": allowed})
+
+        # Synthetic precedence test using an existing allow host: add a regex
+        # matching it and compare native AdGuard priority (important exception
+        # outranks plain regex) with observed Pi-hole behavior.
+        precedence = {"host": "market.xiaomi.com", "synthetic_pattern": r"^market\.xiaomi\.com$"}
+        if precedence["host"] in allow and precedence["host"] not in gravity:
+            value = precedence["synthetic_pattern"].replace("'", "''")
+            self.docker_sql(f"INSERT OR IGNORE INTO domainlist(type,domain,enabled,comment) VALUES(3,'{value}',1,'tvbl-regex-synthetic');")
+            run(["docker", "restart", self.name])
+            self.wait_healthy()
+            self.wait_dns()
+            status, _ = dns_query(precedence["host"], self.dns_port)
+            precedence["dns_status"] = status
+            precedence["allowlist_wins"] = status == "allowed"
+        self.docker_sql("DELETE FROM domainlist WHERE comment LIKE 'tvbl-regex%';")
+
+        total = sum(len(e["positive"]) + len(e["negative"]) + len(e["boundary"]) for e in case_results)
+        bad = sum(1 for e in case_results for cat in ("positive", "negative", "boundary") for x in e[cat] if not x["ok"])
+        print(
+            f"pihole-regex: patterns={len(patterns)} cases={total} failures={bad}; "
+            f"allow_hosts_checked={len(allow_results)} allow_failures={sum(1 for x in allow_results if not x['ok'])}; "
+            f"allowlist_precedence={precedence.get('dns_status')}"
+        )
+        self.regex_evidence = {
+            "engine": "pihole-ftl",
+            "patterns": patterns,
+            "cases": case_results,
+            "allowlist": allow_results,
+            "precedence": precedence,
+        }
+        return ok
+
     def close(self) -> None:
         docker_rm(self.name)
         if self.mock:
@@ -542,6 +686,7 @@ def main() -> int:
         try:
             runner.start()
             ok &= runner.run_tier("standard", "baseline-block.txt", "gen-block.txt")
+            ok &= runner.run_regex_tests()
             ok &= runner.run_tier("strict", "baseline-block-strict.txt", "gen-block-strict.txt")
         finally:
             try:
@@ -550,6 +695,7 @@ def main() -> int:
                 pass
         if args.evidence_dir:
             (args.evidence_dir / "pihole-engine-probes.json").write_text(json.dumps(runner.raw, indent=2, sort_keys=True) + "\n")
+            (args.evidence_dir / "pihole-regex-evidence.json").write_text(json.dumps(runner.regex_evidence, indent=2, sort_keys=True) + "\n")
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

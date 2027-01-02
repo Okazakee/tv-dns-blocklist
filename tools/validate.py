@@ -271,6 +271,27 @@ def check_exports(root: Path, default: dict, strict: dict) -> None:
         if not entries:
             err(path, None, "domains export is empty")
 
+    regex_path = root / exports.PIHOLE_REGEX_PATH
+    if not regex_path.exists():
+        err(regex_path, None, "Pi-hole regex export missing")
+    else:
+        regex_lines: list[str] = []
+        for ln, raw in enumerate(regex_path.read_text(encoding="utf-8").splitlines(), 1):
+            if not raw or raw != raw.strip() or raw.startswith("#"):
+                err(regex_path, ln, f"Pi-hole regex export must contain only patterns: {raw!r}")
+                continue
+            if "(?:" in raw or "(?" in raw:
+                err(regex_path, ln, f"non-POSIX (? construct in Pi-hole regex: {raw!r}")
+            try:
+                re.compile(raw)
+            except re.error as exc:
+                err(regex_path, ln, f"Pi-hole regex does not compile: {exc}")
+            regex_lines.append(raw)
+        if len(set(regex_lines)) != len(regex_lines):
+            err(regex_path, None, "duplicate Pi-hole regex pattern")
+        if not regex_lines:
+            err(regex_path, None, "Pi-hole regex export is empty")
+
     manifest_path = root / "exports" / "manifest.json"
     if not manifest_path.exists():
         err(manifest_path, None, "export manifest missing")
@@ -292,13 +313,13 @@ def check_exports(root: Path, default: dict, strict: dict) -> None:
         err(manifest_path, None, "manifest exports list missing")
         return
     by_path = {entry.get("path"): entry for entry in exports_list if isinstance(entry, dict)}
-    for rel, tier in exports.DOMAIN_EXPORT_SPECS:
-        entry = by_path.get(rel)
+    for entry in exports_list:
         if not isinstance(entry, dict):
-            err(manifest_path, None, f"manifest missing export entry for {rel}")
             continue
-        if entry.get("tier") != tier or entry.get("consumer_semantics") != "subtree":
-            err(manifest_path, None, f"manifest metadata mismatch for {rel}")
+        rel = entry.get("path")
+        if rel not in {p for p, _ in exports.DOMAIN_EXPORT_SPECS} | {exports.PIHOLE_REGEX_PATH}:
+            err(manifest_path, None, f"manifest has unknown export path: {rel!r}")
+            continue
         artifact = root / rel
         if artifact.exists():
             content = artifact.read_text(encoding="utf-8")
@@ -306,6 +327,15 @@ def check_exports(root: Path, default: dict, strict: dict) -> None:
                 err(manifest_path, None, f"manifest sha256 mismatch for {rel}")
             if entry.get("entry_count") != len(content.splitlines()):
                 err(manifest_path, None, f"manifest entry_count mismatch for {rel}")
+        else:
+            err(manifest_path, None, f"manifest export artifact missing: {rel}")
+    for rel, tier in exports.DOMAIN_EXPORT_SPECS:
+        entry = by_path.get(rel)
+        if not isinstance(entry, dict):
+            err(manifest_path, None, f"manifest missing export entry for {rel}")
+            continue
+        if entry.get("tier") != tier or entry.get("consumer_semantics") != "subtree":
+            err(manifest_path, None, f"manifest metadata mismatch for {rel}")
         accounting = entry.get("accounting") or {}
         omissions = entry.get("omissions") or {}
         blocks = omissions.get("block_rules") or []
@@ -326,6 +356,17 @@ def check_exports(root: Path, default: dict, strict: dict) -> None:
             err(manifest_path, None, f"manifest accounting omitted exception count mismatch for {rel}")
         if accounting.get("balanced") is not True:
             err(manifest_path, None, f"manifest accounting not balanced for {rel}")
+    regex_entry = by_path.get(exports.PIHOLE_REGEX_PATH)
+    if not isinstance(regex_entry, dict):
+        err(manifest_path, None, "manifest missing pihole/regex.txt entry")
+    else:
+        if regex_entry.get("kind") != "pihole-regex":
+            err(manifest_path, None, "manifest pihole regex kind mismatch")
+        regex_artifact = root / exports.PIHOLE_REGEX_PATH
+        if regex_artifact.exists() and regex_entry.get("entry_count") != len(regex_artifact.read_text(encoding="utf-8").splitlines()):
+            err(manifest_path, None, "manifest pihole regex entry_count mismatch")
+        if regex_entry.get("accounting", {}).get("converted_regex_rules") != regex_entry.get("entry_count"):
+            err(manifest_path, None, "manifest pihole regex accounting mismatch")
 
 
 def check_database(root: Path) -> None:

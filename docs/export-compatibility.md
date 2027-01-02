@@ -16,10 +16,12 @@ inspection.
 
 ## Pi-hole regex status
 
-Phase 2B adds `pihole/regex.txt` as a manual POSIX ERE denylist. It is not a
-subscribed Pi-hole list. Real Pi-hole FTL verification is a mandatory acceptance
-gate and is recorded separately in `docs/phase-02b-pihole-regex.md` after the
-Phase 2B increment is completed.
+`pihole/regex.txt` is a **VERIFIED** manual POSIX ERE denylist, not a subscribed
+Pi-hole list. Real Pi-hole FTL v6.9.1 testing (pinned image digest) passed all
+9 patterns across 54 positive, negative and boundary cases, kept all 135
+existing allowlist hosts allowed, and confirmed allowlist precedence in a
+synthetic regex collision test. Details and observed differences from native
+AdGuard regex behavior are in `docs/phase-02b-pihole-regex.md`.
 
 No external issues, pull requests, curator contacts or platform submissions are
 part of Phase 2.

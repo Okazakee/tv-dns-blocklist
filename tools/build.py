@@ -462,6 +462,7 @@ def render_all(db: dict, source_db_sha256: str | None = None) -> dict[str, str]:
     }
     files.update(render_pihole(db))
     files.update(exporters.render_domains_exports(db))
+    files.update(exporters.render_pihole_regex(db))
     if source_db_sha256 is None:
         source_db_sha256 = hashlib.sha256(DB_PATH.read_bytes()).hexdigest() if DB_PATH.exists() else ""
     files["exports/manifest.json"] = exporters.render_manifest(db, files, source_db_sha256)

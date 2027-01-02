@@ -73,8 +73,10 @@ https://raw.githubusercontent.com/Okazakee/tv-dns-blocklist/main/pihole/allow.tx
 In *Settings* > *Lists*, add the blocklist URL as a blocklist and the allowlist
 URL as an allowlist, then run `pihole -g`.
 
-The regex rules cannot live in a subscribed Pi-hole list. Add them manually to
-Pi-hole's regex denylist if you want that coverage.
+The regex rules cannot live in a subscribed Pi-hole list. Add them manually
+from `pihole/regex.txt` to Pi-hole's regex denylist if you want that coverage.
+The file contains 9 POSIX ERE patterns, one per line; see
+[`docs/phase-02b-pihole-regex.md`](docs/phase-02b-pihole-regex.md).
 
 ### Other DNS filters
 
@@ -194,7 +196,8 @@ tv-dns-blocklist/
 ├── pihole/
 │   ├── block.txt          # default tier, Pi-hole variant (generated)
 │   ├── block-strict.txt   # strict tier, Pi-hole variant (generated)
-│   └── allow.txt          # KEEP-WORKING hosts as allowlist (generated)
+│   ├── allow.txt          # KEEP-WORKING hosts as allowlist (generated)
+│   └── regex.txt          # manual POSIX ERE denylist (generated)
 ├── domains/
 │   ├── blocklist.txt      # conservative subtree-only default export (generated)
 │   └── blocklist-strict.txt  # conservative subtree-only strict export (generated)
@@ -216,6 +219,7 @@ tv-dns-blocklist/
 ├── docs/
 │   ├── phase-01-migration.md
 │   ├── phase-02a-domains.md
+│   ├── phase-02b-pihole-regex.md
 │   └── export-compatibility.md
 ├── .github/workflows/validate.yml
 ├── SOURCES.md             # sources and credits

@@ -70,6 +70,22 @@ containers named `tvbl-agh-*` or `tvbl-pihole-*` can be removed with
   antigravity domain sets are compared and the DNS engine is queried for every
   active block entry plus every exact allow entry.
 
+## Pi-hole regex verification (Phase 2B mandatory gate)
+
+When running `--engine pihole` or `--engine all`, the same throwaway Pi-hole
+container also verifies `pihole/regex.txt` through real FTL v6.9.1:
+
+- all 9 converted POSIX ERE patterns, each with positive, negative and boundary
+  probes (54 cases total), using both `pihole-FTL -q regex-test` and real DNS
+  queries through the container;
+- all 135 existing allowlist entries while the regex denylist is loaded;
+- a synthetic regex matching an existing allow host (`market.xiaomi.com`) to
+  confirm allowlist precedence.
+
+Results are written to `pihole-regex-evidence.json` in the evidence directory.
+The container and temporary volumes are removed in `finally`; production DNS is
+never touched. Details are in `docs/phase-02b-pihole-regex.md`.
+
 The standardized offline suite (`python3 -m unittest discover -s tests -v`)
 does not invoke Docker, the network or these scripts.
 

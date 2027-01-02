@@ -1,6 +1,7 @@
 {
   "consumer_requirements": {
-    "domains": "plain domain blocks the hostname and all subdomains; exact-only parsers are not compatible"
+    "domains": "plain domain blocks the hostname and all subdomains; exact-only parsers are not compatible",
+    "pihole-regex": "manual POSIX ERE denylist; not a subscribed list"
   },
   "dataset_version": "2027.01.01",
   "exports": [
@@ -2109,6 +2110,67 @@
       "path": "domains/blocklist-strict.txt",
       "sha256": "cb477de64c53350bb5462dd5a79dd158737df4af4d7220438f55488dc8bdd340",
       "tier": "strict"
+    },
+    {
+      "accounting": {
+        "converted_regex_rules": 9,
+        "standard_regex_rules": 9,
+        "strict_regex_rules": 9
+      },
+      "consumer_semantics": "manual POSIX ERE denylist; not a subscribed list",
+      "converted_rules": [
+        {
+          "adguard": "/^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$/",
+          "pihole_ere": "^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$",
+          "rule_id": "regex-startad-0-9a-f-32-ssm-123"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--ad-lgsmar"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--info-lgsm"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--rdx2-lgtv"
+        },
+        {
+          "adguard": "/^acr[0-9]+\\.samsungcloudsolution\\.com$/",
+          "pihole_ere": "^acr[0-9]+\\.samsungcloudsolution\\.com$",
+          "rule_id": "regex-startacr-0-9-samsungcloud"
+        },
+        {
+          "adguard": "/^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$/",
+          "pihole_ere": "^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$",
+          "rule_id": "regex-startacr--a-z0-9-2-4--prd"
+        },
+        {
+          "adguard": "/^[a-z]pu\\.samsungelectronics\\.com$/",
+          "pihole_ere": "^[a-z]pu\\.samsungelectronics\\.com$",
+          "rule_id": "regex-start-a-z-pu-samsungelectro"
+        },
+        {
+          "adguard": "/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\\.vidaahub\\.com$/",
+          "pihole_ere": "^(policy|ter|exc)-jrnl(-[a-z]{2})?\\.vidaahub\\.com$",
+          "rule_id": "regex-start-policy-ter-exc--jrnl"
+        },
+        {
+          "adguard": "/^(?:ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$/",
+          "pihole_ere": "^(ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$",
+          "rule_id": "regex-start-ams-ind-mos-sgp--how"
+        }
+      ],
+      "entry_count": 9,
+      "kind": "pihole-regex",
+      "omissions_note": "Auxiliary regex-only manual import; block and exception omissions are fully accounted in the domains export entries.",
+      "path": "pihole/regex.txt",
+      "sha256": "f439ad5a89b94a53ce3fe571061a1932f3c63d937704167d26dcd3f984bcb97c",
+      "tier": "standard+strict"
     }
   ],
   "schema_version": 1,

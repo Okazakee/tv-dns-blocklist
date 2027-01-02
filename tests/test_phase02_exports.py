@@ -52,6 +52,7 @@ def tiny_db(*rules: dict) -> dict:
 
 def manifest_for(db: dict) -> dict:
     rendered = exports.render_domains_exports(db)
+    rendered.update(exports.render_pihole_regex(db))
     return json.loads(exports.render_manifest(db, rendered, exports.sha256_text("source")))
 
 
@@ -233,6 +234,65 @@ class TestCurrentDomainsExports(unittest.TestCase):
             self.assertEqual(files[rel], content, rel)
 
 
+
+class TestPiholeRegexExport(unittest.TestCase):
+    EXPECTED_PATTERNS = [
+        r"^ad[0-9a-f]{32}\.ssm[123]\.internet\.sony\.tv$",
+        r"^[a-z0-9]{2,4}-ad-lgsmartad-com\.aws-prd\.net$",
+        r"^[a-z0-9]{2,4}-info-lgsmartad-com\.aws-prd\.net$",
+        r"^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\.aws-prd\.net$",
+        r"^acr[0-9]+\.samsungcloudsolution\.com$",
+        r"^acr-[a-z0-9]{2,4}-prd\.samsungcloud\.tv$",
+        r"^[a-z]pu\.samsungelectronics\.com$",
+        r"^(policy|ter|exc)-jrnl(-[a-z]{2})?\.vidaahub\.com$",
+        r"^(ams|ind|mos|sgp)-howl\.api\.intl\.miui\.com$",
+    ]
+
+    def test_conversion_replaces_non_capturing_groups_only(self):
+        self.assertEqual(
+            exports.convert_adguard_regex("/^(?:policy|ter)-jrnl(?:-[a-z]{2})?\\.example$ /".replace(" ", "")),
+            "^(policy|ter)-jrnl(-[a-z]{2})?\\.example$",
+        )
+        self.assertEqual(exports.convert_adguard_regex("/^acr[0-9]+\\.example\\.com$/"), r"^acr[0-9]+\.example\.com$")
+
+    def test_conversion_rejects_non_posix_constructs(self):
+        for bad in (
+            "/^foo(?=bar)\\.example$/",
+            "/^foo(?!bar)\\.example$/",
+            "/^(?<=x)foo\\.example$/",
+            "/^(?P<name>foo)\\.example$/",
+            r"/^foo\d+\.example$/",
+            r"/^(foo)\1\.example$/",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                exports.convert_adguard_regex(bad)
+
+    def test_generated_pihole_regex_matches_plan_and_explicit_patterns(self):
+        db = tomllib.loads((ROOT / "data" / "rules.toml").read_text())
+        plan = exports.pihole_regex_plan(db)
+        self.assertEqual(len(plan["converted_rules"]), 9)
+        self.assertEqual(plan["accounting"], {"converted_regex_rules": 9, "standard_regex_rules": 9, "strict_regex_rules": 9})
+        self.assertEqual([x["pihole_ere"] for x in plan["converted_rules"]], self.EXPECTED_PATTERNS)
+        self.assertEqual((ROOT / "pihole" / "regex.txt").read_text(), plan["content"])
+        lines = (ROOT / "pihole" / "regex.txt").read_text().splitlines()
+        self.assertEqual(lines, self.EXPECTED_PATTERNS)
+        self.assertTrue(all(line and line == line.strip() and not line.startswith("#") for line in lines))
+        self.assertFalse(any("(?:" in line or "(?" in line for line in lines))
+
+    def test_regex_manifest_entry_is_complete(self):
+        db = tomllib.loads((ROOT / "data" / "rules.toml").read_text())
+        manifest = json.loads((ROOT / "exports" / "manifest.json").read_text())
+        entry = {e["path"]: e for e in manifest["exports"]}["pihole/regex.txt"]
+        self.assertEqual(entry["kind"], "pihole-regex")
+        self.assertEqual(entry["tier"], "standard+strict")
+        self.assertEqual(entry["entry_count"], 9)
+        self.assertEqual(entry["sha256"], exports.sha256_text((ROOT / "pihole" / "regex.txt").read_text()))
+        self.assertEqual(len(entry["converted_rules"]), 9)
+        self.assertTrue(all("adguard" in x and "pihole_ere" in x for x in entry["converted_rules"]))
+        self.assertEqual(entry["accounting"], exports.pihole_regex_plan(db)["accounting"])
+        self.assertIn("omissions_note", entry)
+
+
 class TestManifestAndValidation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -257,7 +317,7 @@ class TestManifestAndValidation(unittest.TestCase):
 
     def test_manifest_hashes_and_complete_omissions(self):
         by_path = {e["path"]: e for e in self.manifest["exports"]}
-        self.assertEqual(set(by_path), {"domains/blocklist.txt", "domains/blocklist-strict.txt"})
+        self.assertEqual(set(by_path), {"domains/blocklist.txt", "domains/blocklist-strict.txt", "pihole/regex.txt"})
         for rel, tier in exports.DOMAIN_EXPORT_SPECS:
             entry = by_path[rel]
             plan = exports.domain_export_plan(self.db, tier)
@@ -274,6 +334,9 @@ class TestManifestAndValidation(unittest.TestCase):
             self.assertEqual(included_ids | omitted_block_ids | omitted_exc_ids, tier_rules)
             self.assertEqual(included_ids & omitted_block_ids, set())
             self.assertEqual(included_ids & omitted_exc_ids, set())
+        regex_entry = by_path["pihole/regex.txt"]
+        self.assertEqual(regex_entry["entry_count"], len((ROOT / "pihole" / "regex.txt").read_text().splitlines()))
+        self.assertEqual(regex_entry["sha256"], exports.sha256_text((ROOT / "pihole" / "regex.txt").read_text()))
 
     def test_validator_rejects_tampered_domains_and_manifest(self):
         with tempfile.TemporaryDirectory() as td:
@@ -286,6 +349,7 @@ class TestManifestAndValidation(unittest.TestCase):
                 "pihole/allow.txt",
                 "domains/blocklist.txt",
                 "domains/blocklist-strict.txt",
+                "pihole/regex.txt",
                 "exports/manifest.json",
                 "data/rules.toml",
             ):
@@ -305,6 +369,12 @@ class TestManifestAndValidation(unittest.TestCase):
             (root / "exports" / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
             result = validate.run_validation(root, quiet=True)
             self.assertTrue(any("entry_count mismatch" in e for e in result.errors))
+
+            shutil.copy2(ROOT / "exports" / "manifest.json", root / "exports" / "manifest.json")
+            regex_file = root / "pihole" / "regex.txt"
+            regex_file.write_text(regex_file.read_text() + "^extra\\.example$\n")
+            result = validate.run_validation(root, quiet=True)
+            self.assertTrue(any("does not match data/rules.toml output" in e for e in result.errors))
 
     def test_synthetic_plan_accounting_complete(self):
         db = tiny_db(
