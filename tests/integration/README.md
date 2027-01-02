@@ -70,5 +70,55 @@ containers named `tvbl-agh-*` or `tvbl-pihole-*` can be removed with
   antigravity domain sets are compared and the DNS engine is queried for every
   active block entry plus every exact allow entry.
 
+## Pi-hole regex verification (Phase 2B mandatory gate)
+
+When running `--engine pihole` or `--engine all`, the same throwaway Pi-hole
+container also verifies `pihole/regex.txt` through real FTL v6.9.1:
+
+- all 9 converted POSIX ERE patterns, each with positive, negative and boundary
+  probes (54 cases total), using both `pihole-FTL -q regex-test` and real DNS
+  queries through the container;
+- all 135 existing allowlist entries while the regex denylist is loaded;
+- a synthetic regex matching an existing allow host (`market.xiaomi.com`) to
+  confirm allowlist precedence.
+
+Results are written to `pihole-regex-evidence.json` in the evidence directory.
+The container and temporary volumes are removed in `finally`; production DNS is
+never touched. Details are in `docs/phase-02b-pihole-regex.md`.
+
 The standardized offline suite (`python3 -m unittest discover -s tests -v`)
 does not invoke Docker, the network or these scripts.
+
+
+## RethinkDNS conformance (Phase 2A mandatory gate)
+
+`tests/integration/rethink_conformance.py` verifies generated `domains/` artifacts
+through actual pinned RethinkDNS ingestion and matching:
+
+- `serverless-dns/blocklists` `download.py` and `src/build.js`
+  (`d93e0b380dd74dcb7fd48d8f4525536d4cdf9c2d`) plus `@serverless-dns/trie`
+  v0.0.14 (`38755d3afabdf7e593dda82bcf012f36d3e5c802`);
+- `serverless-dns` `BlocklistFilter`
+  (`b0b7fe52ecc053562d1fc425f9c5c6f984d37e11`) plus `@serverless-dns/trie`
+  v0.0.17 (`6a67356a6856a4173b646112fb90e763fc3156c2`);
+- pinned `lfu-cache` `41ab26202166e8a9ebee8e7d1e9da3a7293f3f5d` and
+  `dns-parser` `b7d73b3d7aca64575887758cb75de599fa3e4c01`.
+
+Requirements: git, Node.js, a Python interpreter with `aiohttp` for the
+upstream `download.py`, and network only when preparing missing pinned
+checkouts. The script starts a loopback HTTP server for artifact ingestion and
+never touches production DNS. It exits nonzero if ingestion, trie building,
+matching or any required assertion fails.
+
+```bash
+python3 tests/integration/rethink_conformance.py \
+  --upstream-dir /path/to/pinned-checkouts \
+  --aiohttp-python /path/to/venv/bin/python \
+  --evidence-out /tmp/rethink-conformance.json
+```
+
+Alternatively omit `--upstream-dir` to clone the pinned commits into a temporary
+directory. The test covers all generated domains at apex and synthetic
+subdomain, DNS-label boundary cases, omitted exception-dependent zones and
+protected Panasonic hosts, omitted exact/regex rules, and actual generated
+artifact ingestion into the trie. It is not part of the offline unit suite.

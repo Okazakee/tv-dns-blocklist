@@ -1,0 +1,2181 @@
+{
+  "consumer_requirements": {
+    "domains": "plain domain blocks the hostname and all subdomains; exact-only parsers are not compatible",
+    "pihole-regex": "manual POSIX ERE denylist; not a subscribed list"
+  },
+  "dataset_version": "2027.01.01",
+  "exports": [
+    {
+      "accounting": {
+        "balanced": true,
+        "included_block_rules": 210,
+        "omitted_block_rules": 12,
+        "omitted_exception_rules": 135,
+        "total_tier_rules": 357
+      },
+      "consumer_semantics": "subtree",
+      "entry_count": 210,
+      "kind": "domains",
+      "omissions": {
+        "block_rules": [
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-ad8641f3cff742de893d919add74c2bb-ssm1-internet-sony-tv",
+            "value": "ad8641f3cff742de893d919add74c2bb.ssm1.internet.sony.tv"
+          },
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-ad8641f3cff742de893d919add74c2bb-ssm2-internet-sony-tv",
+            "value": "ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startad-0-9a-f-32-ssm-123",
+            "value": "/^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--ad-lgsmar",
+            "value": "/^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--info-lgsm",
+            "value": "/^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--rdx2-lgtv",
+            "value": "/^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startacr-0-9-samsungcloud",
+            "value": "/^acr[0-9]+\\.samsungcloudsolution\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startacr--a-z0-9-2-4--prd",
+            "value": "/^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z-pu-samsungelectro",
+            "value": "/^[a-z]pu\\.samsungelectronics\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-policy-ter-exc--jrnl",
+            "value": "/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\\.vidaahub\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-ams-ind-mos-sgp--how",
+            "value": "/^(?:ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$/"
+          },
+          {
+            "exception_ids": [
+              "allow-mhc-ajax-eu-myhomescreen-tv",
+              "allow-mhc-ajax-eu-s2-myhomescreen-tv",
+              "allow-mhc-xpana-eu-myhomescreen-tv",
+              "allow-mhc-xpana-eu-s2-myhomescreen-tv"
+            ],
+            "match": "subtree",
+            "reason": "requires_exception",
+            "rule_id": "block-myhomescreen-tv",
+            "value": "myhomescreen.tv"
+          }
+        ],
+        "exceptions": [
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-info-update-sony-net",
+            "value": "info.update.sony.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-sony-net",
+            "value": "www.sony.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-update-biv-sony-tv",
+            "value": "update.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-reg-biv-sony-tv",
+            "value": "reg.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-service-biv-sony-tv",
+            "value": "service.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-erabu-sony-tv",
+            "value": "api.erabu.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-metadata-erabu-sony-tv",
+            "value": "metadata.erabu.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-lge-com",
+            "value": "su.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-ssl-lge-com",
+            "value": "su-ssl.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-snu-lge-com",
+            "value": "snu.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-nsu-lge-com",
+            "value": "nsu.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-dev-lge-com",
+            "value": "su-dev.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-snu-dev-lge-com",
+            "value": "snu-dev.lge.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "exact",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgtvsdp-com",
+            "value": "lgtvsdp.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-rdx2-lgtvsdp-com",
+            "value": "rdx2.lgtvsdp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgtvonline-lge-com",
+            "value": "lgtvonline.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-eic-ngfts-lge-com",
+            "value": "eic-ngfts.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgrecommends-lgappstv-com",
+            "value": "lgrecommends.lgappstv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-cdn-samsungcloudsolution-com",
+            "value": "cdn.samsungcloudsolution.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-time-samsungcloudsolution-com",
+            "value": "time.samsungcloudsolution.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-time-samsungcloudsolution-net",
+            "value": "time.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd8-samsungcloudsolution-net",
+            "value": "otnprd8.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd9-samsungcloudsolution-net",
+            "value": "otnprd9.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd10-samsungcloudsolution-net",
+            "value": "otnprd10.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd11-samsungcloudsolution-net",
+            "value": "otnprd11.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otn-samsungcloudcdn-com",
+            "value": "otn.samsungcloudcdn.com"
+          },
+          {
+            "exception_class": "cross_list_shadow",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-samsungotn-net",
+            "value": "samsungotn.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-ussvc-samsungqbe-com",
+            "value": "osb-ussvc.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-ussvc-v2-samsungqbe-com",
+            "value": "osb-ussvc-v2.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-apps-samsungqbe-com",
+            "value": "osb-apps.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-apps-v2-samsungqbe-com",
+            "value": "osb-apps-v2.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-gpm-samsungqbe-com",
+            "value": "gpm.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-configprd-samsungcloudsolution-net",
+            "value": "configprd.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lcprd1-samsungcloudsolution-net",
+            "value": "lcprd1.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lcprd2-samsungcloudsolution-net",
+            "value": "lcprd2.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-sso-internetat-tv",
+            "value": "sso.internetat.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-sc-auth-samsungosp-com",
+            "value": "sc-auth.samsungosp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-eu-auth2-samsungosp-com",
+            "value": "eu-auth2.samsungosp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-samsungapps-com",
+            "value": "api.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-hub-samsungapps-com",
+            "value": "hub.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-img-samsungapps-com",
+            "value": "img.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-iap-samsungapps-com",
+            "value": "iap.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-d1oxlq5h9kq8q5-cloudfront-net",
+            "value": "d1oxlq5h9kq8q5.cloudfront.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ns11-whois-co-kr",
+            "value": "ns11.whois.co.kr"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-samsungrm-net",
+            "value": "www.samsungrm.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvpnlinupepgpeu-samsungcloud-tv",
+            "value": "tvpnlinupepgpeu.samsungcloud.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvpnlinupepgpus-samsungcloud-tv",
+            "value": "tvpnlinupepgpus.samsungcloud.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-account-samsung-com",
+            "value": "account.samsung.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-samsungcloud-com",
+            "value": "samsungcloud.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-upgrade-eu-hismarttv-com",
+            "value": "upgrade-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ota-tv-vidaahub-com",
+            "value": "ota-tv.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-download-upgrade-hismarttv-com",
+            "value": "download-upgrade.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-cdn-plugin-sync-upgrade-juui-hismarttv-com",
+            "value": "cdn-plugin-sync-upgrade-juui.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-appstore-vidaa-vidaahub-com",
+            "value": "appstore-vidaa.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-app-appstore-hismarttv-com",
+            "value": "app-appstore.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-hub-msg-vidaahub-com",
+            "value": "hub-msg.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-params-msg-eu-vidaahub-com",
+            "value": "params-msg-eu.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-msg-eu-hismarttv-com",
+            "value": "msg-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-auth-phone-eu-hismarttv-com",
+            "value": "auth-phone-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-auth-account-hismarttv-com",
+            "value": "auth-account.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-vod-strm-vidaahub-com",
+            "value": "vod-strm.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-drm-hismarttv-com",
+            "value": "drm.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voiceservice-eu-hismarttv-com",
+            "value": "voiceservice-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-home-launcher-hismarttv-com",
+            "value": "home-launcher.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-synctime-hismarttv-com",
+            "value": "synctime.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-my-vidaa-com",
+            "value": "my.vidaa.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-castreceiver-vidaatv-net",
+            "value": "castreceiver.vidaatv.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-vizio-com",
+            "value": "api.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-images-vizio-com",
+            "value": "images.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-announcements-vizio-com",
+            "value": "announcements.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-vizio-pool-ntp-org",
+            "value": "vizio.pool.ntp.org"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-scfs-vizio-com",
+            "value": "scfs.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osu-vudip-vizio-com",
+            "value": "osu.vudip.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-device-registration-external-plat-vizio-com",
+            "value": "prod.device-registration.external.plat.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-redwolf-external-plat-vizio-com",
+            "value": "prod.redwolf.external.plat.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-cs-vizio-com",
+            "value": "prod.cs.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-platform-vizio-com",
+            "value": "platform.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-smartcasttv-com",
+            "value": "api.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-user-authorization-prod-smartcasttv-com",
+            "value": "user-authorization-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-video-api-prod-smartcasttv-com",
+            "value": "video-api-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-watchfreeplus-epg-prod-smartcasttv-com",
+            "value": "watchfreeplus-epg-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voice-search-prod-smartcasttv-com",
+            "value": "voice-search-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-catalog-prod-smartcasttv-com",
+            "value": "catalog-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-roku-com",
+            "value": "api.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-rokutime-com",
+            "value": "api.rokutime.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-image-roku-com",
+            "value": "image.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-therokuchannel-roku-com",
+            "value": "therokuchannel.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-rpay-roku-com",
+            "value": "api.rpay.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-rpm-billing-roku-com",
+            "value": "rpm.billing.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvupdate-roku-com",
+            "value": "tvupdate.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-channels-roku-com",
+            "value": "channels.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-configsvc-cs-roku-com",
+            "value": "configsvc.cs.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-themes-service-sr-roku-com",
+            "value": "themes-service.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api2-sr-roku-com",
+            "value": "api2.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-navigation-sr-roku-com",
+            "value": "navigation.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-epgreg-sr-roku-com",
+            "value": "epgreg.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tis-cti-roku-com",
+            "value": "tis.cti.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-mobile-roku-com",
+            "value": "prod.mobile.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-playback-detail-sr-roku-com",
+            "value": "playback-detail.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voice-public-cti-roku-com",
+            "value": "voice-public.cti.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-my-roku-com",
+            "value": "my.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-fireoscaptiveportal-com",
+            "value": "fireoscaptiveportal.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-firetvcaptiveportal-com",
+            "value": "firetvcaptiveportal.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-dp-discovery-na-ext-amazon-com",
+            "value": "dp-discovery-na-ext.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-dcape-na-amazon-com",
+            "value": "dcape-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-arcus-uswest-amazon-com",
+            "value": "arcus-uswest.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-amazonalexa-com",
+            "value": "api.amazonalexa.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-avs-alexa-18-na-amazon-com",
+            "value": "avs-alexa-18-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ftvr-na-amazon-com",
+            "value": "ftvr-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-msh-amazon-com",
+            "value": "msh.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mas-ext-amazon-com",
+            "value": "mas-ext.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mas-ssr-amazon-com",
+            "value": "mas-ssr.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-fls-na-amazon-com",
+            "value": "fls-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-softwareupdates-amazon-com",
+            "value": "softwareupdates.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-amzdigital-a-akamaihd-net",
+            "value": "amzdigital-a.akamaihd.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-atv-ps-amazon-com",
+            "value": "atv-ps.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-amazonvideo-com",
+            "value": "api.amazonvideo.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-appstore-amazon-com",
+            "value": "appstore.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ftv-smtv-ntp-fireos-com",
+            "value": "ftv-smtv.ntp-fireos.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-amazonadsi-a-akamaihd-net",
+            "value": "amazonadsi-a.akamaihd.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-deviceportal-nettvservices-com",
+            "value": "deviceportal.nettvservices.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-epg-corio-com",
+            "value": "epg.corio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-titanos-tv",
+            "value": "api.titanos.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-ecdinterface-philips-com",
+            "value": "www.ecdinterface.philips.com"
+          },
+          {
+            "exception_class": "cross_list_shadow",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-market-xiaomi-com",
+            "value": "market.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ota-ptqy-gitv-tv",
+            "value": "ota.ptqy.gitv.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-account-xiaomi-com",
+            "value": "account.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvepg-pandora-xiaomi-com",
+            "value": "tvepg.pandora.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-video-kts-g-mi-com",
+            "value": "video.kts.g.mi.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-io-mi-com",
+            "value": "api.io.mi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-authbe-sec-intl-miui-com",
+            "value": "authbe.sec.intl.miui.com"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-ajax-eu-myhomescreen-tv",
+            "value": "mhc-ajax-eu.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-ajax-eu-s2-myhomescreen-tv",
+            "value": "mhc-ajax-eu-s2.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-xpana-eu-myhomescreen-tv",
+            "value": "mhc-xpana-eu.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-xpana-eu-s2-myhomescreen-tv",
+            "value": "mhc-xpana-eu-s2.myhomescreen.tv"
+          }
+        ]
+      },
+      "path": "domains/blocklist.txt",
+      "sha256": "1db2a8a82712161760b038468014defc6feda6910e4a23703b2f820cdfeef02e",
+      "tier": "standard"
+    },
+    {
+      "accounting": {
+        "balanced": true,
+        "included_block_rules": 328,
+        "omitted_block_rules": 15,
+        "omitted_exception_rules": 135,
+        "total_tier_rules": 478
+      },
+      "consumer_semantics": "subtree",
+      "entry_count": 328,
+      "kind": "domains",
+      "omissions": {
+        "block_rules": [
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-ad8641f3cff742de893d919add74c2bb-ssm1-internet-sony-tv",
+            "value": "ad8641f3cff742de893d919add74c2bb.ssm1.internet.sony.tv"
+          },
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-ad8641f3cff742de893d919add74c2bb-ssm2-internet-sony-tv",
+            "value": "ad8641f3cff742de893d919add74c2bb.ssm2.internet.sony.tv"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startad-0-9a-f-32-ssm-123",
+            "value": "/^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--ad-lgsmar",
+            "value": "/^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--info-lgsm",
+            "value": "/^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z0-9-2-4--rdx2-lgtv",
+            "value": "/^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startacr-0-9-samsungcloud",
+            "value": "/^acr[0-9]+\\.samsungcloudsolution\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-startacr--a-z0-9-2-4--prd",
+            "value": "/^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-a-z-pu-samsungelectro",
+            "value": "/^[a-z]pu\\.samsungelectronics\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-policy-ter-exc--jrnl",
+            "value": "/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\\.vidaahub\\.com$/"
+          },
+          {
+            "match": "regex",
+            "reason": "regex_not_representable",
+            "rule_id": "regex-start-ams-ind-mos-sgp--how",
+            "value": "/^(?:ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$/"
+          },
+          {
+            "exception_ids": [
+              "allow-mhc-ajax-eu-myhomescreen-tv",
+              "allow-mhc-ajax-eu-s2-myhomescreen-tv",
+              "allow-mhc-xpana-eu-myhomescreen-tv",
+              "allow-mhc-xpana-eu-s2-myhomescreen-tv"
+            ],
+            "match": "subtree",
+            "reason": "requires_exception",
+            "rule_id": "block-myhomescreen-tv",
+            "value": "myhomescreen.tv"
+          },
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-mediaservices-cdn-apple-com",
+            "value": "mediaservices.cdn-apple.com"
+          },
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-coordinator-production-28516768-us-east-1-elb-amazonaws-com",
+            "value": "coordinator-production-28516768.us-east-1.elb.amazonaws.com"
+          },
+          {
+            "match": "exact",
+            "reason": "exact_scope_not_representable",
+            "rule_id": "block-amazon-dev",
+            "value": "amazon.dev"
+          }
+        ],
+        "exceptions": [
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-info-update-sony-net",
+            "value": "info.update.sony.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-sony-net",
+            "value": "www.sony.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-update-biv-sony-tv",
+            "value": "update.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-reg-biv-sony-tv",
+            "value": "reg.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-service-biv-sony-tv",
+            "value": "service.biv.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-erabu-sony-tv",
+            "value": "api.erabu.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-metadata-erabu-sony-tv",
+            "value": "metadata.erabu.sony.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-lge-com",
+            "value": "su.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-ssl-lge-com",
+            "value": "su-ssl.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-snu-lge-com",
+            "value": "snu.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-nsu-lge-com",
+            "value": "nsu.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-su-dev-lge-com",
+            "value": "su-dev.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-snu-dev-lge-com",
+            "value": "snu-dev.lge.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "exact",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgtvsdp-com",
+            "value": "lgtvsdp.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-rdx2-lgtvsdp-com",
+            "value": "rdx2.lgtvsdp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgtvonline-lge-com",
+            "value": "lgtvonline.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-eic-ngfts-lge-com",
+            "value": "eic-ngfts.lge.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lgrecommends-lgappstv-com",
+            "value": "lgrecommends.lgappstv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-cdn-samsungcloudsolution-com",
+            "value": "cdn.samsungcloudsolution.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-time-samsungcloudsolution-com",
+            "value": "time.samsungcloudsolution.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-time-samsungcloudsolution-net",
+            "value": "time.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd8-samsungcloudsolution-net",
+            "value": "otnprd8.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd9-samsungcloudsolution-net",
+            "value": "otnprd9.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd10-samsungcloudsolution-net",
+            "value": "otnprd10.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otnprd11-samsungcloudsolution-net",
+            "value": "otnprd11.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-otn-samsungcloudcdn-com",
+            "value": "otn.samsungcloudcdn.com"
+          },
+          {
+            "exception_class": "cross_list_shadow",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-samsungotn-net",
+            "value": "samsungotn.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-ussvc-samsungqbe-com",
+            "value": "osb-ussvc.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-ussvc-v2-samsungqbe-com",
+            "value": "osb-ussvc-v2.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-apps-samsungqbe-com",
+            "value": "osb-apps.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osb-apps-v2-samsungqbe-com",
+            "value": "osb-apps-v2.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-gpm-samsungqbe-com",
+            "value": "gpm.samsungqbe.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-configprd-samsungcloudsolution-net",
+            "value": "configprd.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lcprd1-samsungcloudsolution-net",
+            "value": "lcprd1.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-lcprd2-samsungcloudsolution-net",
+            "value": "lcprd2.samsungcloudsolution.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-sso-internetat-tv",
+            "value": "sso.internetat.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-sc-auth-samsungosp-com",
+            "value": "sc-auth.samsungosp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-eu-auth2-samsungosp-com",
+            "value": "eu-auth2.samsungosp.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-samsungapps-com",
+            "value": "api.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-hub-samsungapps-com",
+            "value": "hub.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-img-samsungapps-com",
+            "value": "img.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-iap-samsungapps-com",
+            "value": "iap.samsungapps.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-d1oxlq5h9kq8q5-cloudfront-net",
+            "value": "d1oxlq5h9kq8q5.cloudfront.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ns11-whois-co-kr",
+            "value": "ns11.whois.co.kr"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-samsungrm-net",
+            "value": "www.samsungrm.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvpnlinupepgpeu-samsungcloud-tv",
+            "value": "tvpnlinupepgpeu.samsungcloud.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvpnlinupepgpus-samsungcloud-tv",
+            "value": "tvpnlinupepgpus.samsungcloud.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-account-samsung-com",
+            "value": "account.samsung.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-samsungcloud-com",
+            "value": "samsungcloud.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-upgrade-eu-hismarttv-com",
+            "value": "upgrade-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ota-tv-vidaahub-com",
+            "value": "ota-tv.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-download-upgrade-hismarttv-com",
+            "value": "download-upgrade.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-cdn-plugin-sync-upgrade-juui-hismarttv-com",
+            "value": "cdn-plugin-sync-upgrade-juui.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-appstore-vidaa-vidaahub-com",
+            "value": "appstore-vidaa.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-app-appstore-hismarttv-com",
+            "value": "app-appstore.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-hub-msg-vidaahub-com",
+            "value": "hub-msg.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-params-msg-eu-vidaahub-com",
+            "value": "params-msg-eu.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-msg-eu-hismarttv-com",
+            "value": "msg-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-auth-phone-eu-hismarttv-com",
+            "value": "auth-phone-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-auth-account-hismarttv-com",
+            "value": "auth-account.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-vod-strm-vidaahub-com",
+            "value": "vod-strm.vidaahub.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-drm-hismarttv-com",
+            "value": "drm.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voiceservice-eu-hismarttv-com",
+            "value": "voiceservice-eu.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-home-launcher-hismarttv-com",
+            "value": "home-launcher.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-synctime-hismarttv-com",
+            "value": "synctime.hismarttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-my-vidaa-com",
+            "value": "my.vidaa.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-castreceiver-vidaatv-net",
+            "value": "castreceiver.vidaatv.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-vizio-com",
+            "value": "api.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-images-vizio-com",
+            "value": "images.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-announcements-vizio-com",
+            "value": "announcements.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-vizio-pool-ntp-org",
+            "value": "vizio.pool.ntp.org"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-scfs-vizio-com",
+            "value": "scfs.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-osu-vudip-vizio-com",
+            "value": "osu.vudip.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-device-registration-external-plat-vizio-com",
+            "value": "prod.device-registration.external.plat.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-redwolf-external-plat-vizio-com",
+            "value": "prod.redwolf.external.plat.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-cs-vizio-com",
+            "value": "prod.cs.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-platform-vizio-com",
+            "value": "platform.vizio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-smartcasttv-com",
+            "value": "api.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-user-authorization-prod-smartcasttv-com",
+            "value": "user-authorization-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-video-api-prod-smartcasttv-com",
+            "value": "video-api-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-watchfreeplus-epg-prod-smartcasttv-com",
+            "value": "watchfreeplus-epg-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voice-search-prod-smartcasttv-com",
+            "value": "voice-search-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-catalog-prod-smartcasttv-com",
+            "value": "catalog-prod.smartcasttv.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-roku-com",
+            "value": "api.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-rokutime-com",
+            "value": "api.rokutime.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-image-roku-com",
+            "value": "image.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-therokuchannel-roku-com",
+            "value": "therokuchannel.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-rpay-roku-com",
+            "value": "api.rpay.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-rpm-billing-roku-com",
+            "value": "rpm.billing.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvupdate-roku-com",
+            "value": "tvupdate.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-channels-roku-com",
+            "value": "channels.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-configsvc-cs-roku-com",
+            "value": "configsvc.cs.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-themes-service-sr-roku-com",
+            "value": "themes-service.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api2-sr-roku-com",
+            "value": "api2.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-navigation-sr-roku-com",
+            "value": "navigation.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-epgreg-sr-roku-com",
+            "value": "epgreg.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tis-cti-roku-com",
+            "value": "tis.cti.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-prod-mobile-roku-com",
+            "value": "prod.mobile.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-playback-detail-sr-roku-com",
+            "value": "playback-detail.sr.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-voice-public-cti-roku-com",
+            "value": "voice-public.cti.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-my-roku-com",
+            "value": "my.roku.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-fireoscaptiveportal-com",
+            "value": "fireoscaptiveportal.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-firetvcaptiveportal-com",
+            "value": "firetvcaptiveportal.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-dp-discovery-na-ext-amazon-com",
+            "value": "dp-discovery-na-ext.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-dcape-na-amazon-com",
+            "value": "dcape-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-arcus-uswest-amazon-com",
+            "value": "arcus-uswest.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-amazonalexa-com",
+            "value": "api.amazonalexa.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-avs-alexa-18-na-amazon-com",
+            "value": "avs-alexa-18-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ftvr-na-amazon-com",
+            "value": "ftvr-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-msh-amazon-com",
+            "value": "msh.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mas-ext-amazon-com",
+            "value": "mas-ext.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mas-ssr-amazon-com",
+            "value": "mas-ssr.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-fls-na-amazon-com",
+            "value": "fls-na.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-softwareupdates-amazon-com",
+            "value": "softwareupdates.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-amzdigital-a-akamaihd-net",
+            "value": "amzdigital-a.akamaihd.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-atv-ps-amazon-com",
+            "value": "atv-ps.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-amazonvideo-com",
+            "value": "api.amazonvideo.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-appstore-amazon-com",
+            "value": "appstore.amazon.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ftv-smtv-ntp-fireos-com",
+            "value": "ftv-smtv.ntp-fireos.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-amazonadsi-a-akamaihd-net",
+            "value": "amazonadsi-a.akamaihd.net"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-deviceportal-nettvservices-com",
+            "value": "deviceportal.nettvservices.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-epg-corio-com",
+            "value": "epg.corio.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-titanos-tv",
+            "value": "api.titanos.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-www-ecdinterface-philips-com",
+            "value": "www.ecdinterface.philips.com"
+          },
+          {
+            "exception_class": "cross_list_shadow",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-market-xiaomi-com",
+            "value": "market.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-ota-ptqy-gitv-tv",
+            "value": "ota.ptqy.gitv.tv"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-account-xiaomi-com",
+            "value": "account.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-tvepg-pandora-xiaomi-com",
+            "value": "tvepg.pandora.xiaomi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-video-kts-g-mi-com",
+            "value": "video.kts.g.mi.com"
+          },
+          {
+            "exception_class": "cross_list_preventive",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-api-io-mi-com",
+            "value": "api.io.mi.com"
+          },
+          {
+            "exception_class": "cross_list_observed",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-authbe-sec-intl-miui-com",
+            "value": "authbe.sec.intl.miui.com"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-ajax-eu-myhomescreen-tv",
+            "value": "mhc-ajax-eu.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-ajax-eu-s2-myhomescreen-tv",
+            "value": "mhc-ajax-eu-s2.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-xpana-eu-myhomescreen-tv",
+            "value": "mhc-xpana-eu.myhomescreen.tv"
+          },
+          {
+            "exception_class": "own_block_punch",
+            "match": "subtree",
+            "reason": "exceptions_not_representable",
+            "rule_id": "allow-mhc-xpana-eu-s2-myhomescreen-tv",
+            "value": "mhc-xpana-eu-s2.myhomescreen.tv"
+          }
+        ]
+      },
+      "path": "domains/blocklist-strict.txt",
+      "sha256": "cb477de64c53350bb5462dd5a79dd158737df4af4d7220438f55488dc8bdd340",
+      "tier": "strict"
+    },
+    {
+      "accounting": {
+        "converted_regex_rules": 9,
+        "standard_regex_rules": 9,
+        "strict_regex_rules": 9
+      },
+      "consumer_semantics": "manual POSIX ERE denylist; not a subscribed list",
+      "converted_rules": [
+        {
+          "adguard": "/^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$/",
+          "pihole_ere": "^ad[0-9a-f]{32}\\.ssm[123]\\.internet\\.sony\\.tv$",
+          "rule_id": "regex-startad-0-9a-f-32-ssm-123"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-ad-lgsmartad-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--ad-lgsmar"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-info-lgsmartad-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--info-lgsm"
+        },
+        {
+          "adguard": "/^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$/",
+          "pihole_ere": "^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\\.aws-prd\\.net$",
+          "rule_id": "regex-start-a-z0-9-2-4--rdx2-lgtv"
+        },
+        {
+          "adguard": "/^acr[0-9]+\\.samsungcloudsolution\\.com$/",
+          "pihole_ere": "^acr[0-9]+\\.samsungcloudsolution\\.com$",
+          "rule_id": "regex-startacr-0-9-samsungcloud"
+        },
+        {
+          "adguard": "/^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$/",
+          "pihole_ere": "^acr-[a-z0-9]{2,4}-prd\\.samsungcloud\\.tv$",
+          "rule_id": "regex-startacr--a-z0-9-2-4--prd"
+        },
+        {
+          "adguard": "/^[a-z]pu\\.samsungelectronics\\.com$/",
+          "pihole_ere": "^[a-z]pu\\.samsungelectronics\\.com$",
+          "rule_id": "regex-start-a-z-pu-samsungelectro"
+        },
+        {
+          "adguard": "/^(?:policy|ter|exc)-jrnl(?:-[a-z]{2})?\\.vidaahub\\.com$/",
+          "pihole_ere": "^(policy|ter|exc)-jrnl(-[a-z]{2})?\\.vidaahub\\.com$",
+          "rule_id": "regex-start-policy-ter-exc--jrnl"
+        },
+        {
+          "adguard": "/^(?:ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$/",
+          "pihole_ere": "^(ams|ind|mos|sgp)-howl\\.api\\.intl\\.miui\\.com$",
+          "rule_id": "regex-start-ams-ind-mos-sgp--how"
+        }
+      ],
+      "entry_count": 9,
+      "kind": "pihole-regex",
+      "omissions_note": "Auxiliary regex-only manual import; block and exception omissions are fully accounted in the domains export entries.",
+      "path": "pihole/regex.txt",
+      "sha256": "f439ad5a89b94a53ce3fe571061a1932f3c63d937704167d26dcd3f984bcb97c",
+      "tier": "standard+strict"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "path": "data/rules.toml",
+    "sha256": "eaaf157682d514017646d184ee6714d76cdd9500bbeac7c256510cdc42a272a5"
+  }
+}

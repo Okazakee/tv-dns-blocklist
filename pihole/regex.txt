@@ -1,0 +1,9 @@
+^ad[0-9a-f]{32}\.ssm[123]\.internet\.sony\.tv$
+^[a-z0-9]{2,4}-ad-lgsmartad-com\.aws-prd\.net$
+^[a-z0-9]{2,4}-info-lgsmartad-com\.aws-prd\.net$
+^[a-z0-9]{2,4}-rdx2-lgtvsdp-com\.aws-prd\.net$
+^acr[0-9]+\.samsungcloudsolution\.com$
+^acr-[a-z0-9]{2,4}-prd\.samsungcloud\.tv$
+^[a-z]pu\.samsungelectronics\.com$
+^(policy|ter|exc)-jrnl(-[a-z]{2})?\.vidaahub\.com$
+^(ams|ind|mos|sgp)-howl\.api\.intl\.miui\.com$

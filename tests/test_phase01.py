@@ -304,7 +304,20 @@ class TestDatabaseSchemaAndDeterminism(unittest.TestCase):
                     "OPTIONAL / HIGHER-TRADEOFF", "OPTIONAL EDITED"
                 )
         files = build.render_all(edited)
-        self.assertEqual(len(files), 5)
+        self.assertTrue(
+            {
+                "blocklist.txt",
+                "blocklist-strict.txt",
+                "pihole/block.txt",
+                "pihole/block-strict.txt",
+                "pihole/allow.txt",
+                "domains/blocklist.txt",
+                "domains/blocklist-strict.txt",
+                "pihole/regex.txt",
+                "exports/manifest.json",
+            }
+            <= set(files)
+        )
         self.assertIn("||ndmdhs.com^", files["pihole/block.txt"])
         self.assertEqual(plain_entries(files["pihole/allow.txt"]), plain_entries(load_generated("pihole/allow.txt")))
 
@@ -317,6 +330,9 @@ class TestDatabaseSchemaAndDeterminism(unittest.TestCase):
                 "pihole/block.txt",
                 "pihole/block-strict.txt",
                 "pihole/allow.txt",
+                "domains/blocklist.txt",
+                "domains/blocklist-strict.txt",
+                "exports/manifest.json",
                 "data/rules.toml",
             ):
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
